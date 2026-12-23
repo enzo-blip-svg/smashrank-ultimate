@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:02:15.199Z",
+  "updatedAt": "2026-12-23T11:06:32.317Z",
   "players": [
     {
       "id": "p1",
@@ -192,6 +192,22 @@
       "initialRd": 300,
       "legacyWins": 0,
       "legacyBestPlace": 5
+    },
+    {
+      "id": "p_my0122zz_8x6fr",
+      "name": "Japon",
+      "tag": "ZLKJ",
+      "country": "Allemagne",
+      "continent": "Europe",
+      "flagUrl": "",
+      "main": "Joker",
+      "mainSlug": "joker",
+      "secondaries": "",
+      "color": "#000000",
+      "initialRating": 1500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
     }
   ],
   "tournaments": [
