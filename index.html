@@ -1795,7 +1795,7 @@
           <div class="dropdown-menu" id="data-dropdown-menu">
             <button class="dropdown-item" id="btn-reload-remote">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-              Update ranks
+              Recharger ./data.json
             </button>
             <button class="dropdown-item" id="btn-load-demo">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -2128,7 +2128,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-primary" id="btn-cfg-export">Exporter data.json</button>
               <button class="btn btn-outline-azure" id="btn-cfg-import">Importer un JSON</button>
-              <button class="btn" id="btn-cfg-reload-remote">Update ranks</button>
+              <button class="btn" id="btn-cfg-reload-remote">Recharger ./data.json</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
               <button class="btn" id="btn-cfg-load-demo">Recharger les données démo</button>
@@ -2218,10 +2218,13 @@
 
       const ROUNDS = [
         "Poules",
-        "Top 32 / Early",
-        "Top 16 / Quarters",
+        "Huitième de finale W/L",
+        "Quart de finale W/L",
         "Demi-finale W/L",
         "Finale W/L",
+        "Losers Round 1",
+        "Losers Round 2",
+        "Losers Round 3",
         "Grande Finale",
         "Reset GF"
       ];
@@ -2454,14 +2457,14 @@
               { playerId: "p3",  place: "7" }
             ],
             matches: [
-              { id: "tm1", round: "Top 16 / Quarters", playerA: "p1",  playerB: "p3",  scoreA: 3, scoreB: 0 },
-              { id: "tm2", round: "Top 16 / Quarters", playerA: "p5",  playerB: "p6",  scoreA: 3, scoreB: 1 },
-              { id: "tm3", round: "Top 16 / Quarters", playerA: "p8",  playerB: "p11", scoreA: 3, scoreB: 1 },
-              { id: "tm4", round: "Top 16 / Quarters", playerA: "p2",  playerB: "p10", scoreA: 3, scoreB: 2 },
-              { id: "tm5", round: "Demi-finale W/L",   playerA: "p1",  playerB: "p2",  scoreA: 3, scoreB: 1 },
-              { id: "tm6", round: "Demi-finale W/L",   playerA: "p5",  playerB: "p8",  scoreA: 3, scoreB: 2 },
-              { id: "tm7", round: "Finale W/L",        playerA: "p5",  playerB: "p8",  scoreA: 3, scoreB: 2 },
-              { id: "tm8", round: "Grande Finale",     playerA: "p1",  playerB: "p5",  scoreA: 3, scoreB: 2 }
+              { id: "tm1", round: "Quart de finale W/L", playerA: "p1",  playerB: "p3",  scoreA: 3, scoreB: 0 },
+              { id: "tm2", round: "Quart de finale W/L", playerA: "p5",  playerB: "p6",  scoreA: 3, scoreB: 1 },
+              { id: "tm3", round: "Quart de finale W/L", playerA: "p8",  playerB: "p11", scoreA: 3, scoreB: 1 },
+              { id: "tm4", round: "Quart de finale W/L", playerA: "p2",  playerB: "p10", scoreA: 3, scoreB: 2 },
+              { id: "tm5", round: "Demi-finale W/L",     playerA: "p1",  playerB: "p2",  scoreA: 3, scoreB: 1 },
+              { id: "tm6", round: "Demi-finale W/L",     playerA: "p5",  playerB: "p8",  scoreA: 3, scoreB: 2 },
+              { id: "tm7", round: "Finale W/L",          playerA: "p5",  playerB: "p8",  scoreA: 3, scoreB: 2 },
+              { id: "tm8", round: "Grande Finale",       playerA: "p1",  playerB: "p5",  scoreA: 3, scoreB: 2 }
             ]
           },
           {
@@ -2481,16 +2484,16 @@
               { playerId: "p12", place: "7" }
             ],
             matches: [
-              { id: "tm9",  round: "Poules",            playerA: "p10", playerB: "p12", scoreA: 3, scoreB: 0 },
-              { id: "tm10", round: "Poules",            playerA: "p9",  playerB: "p7",  scoreA: 3, scoreB: 1 },
-              { id: "tm11", round: "Poules",            playerA: "p4",  playerB: "p12", scoreA: 2, scoreB: 3 },
-              { id: "tm12", round: "Top 16 / Quarters", playerA: "p10", playerB: "p2",  scoreA: 3, scoreB: 1 },
-              { id: "tm13", round: "Top 16 / Quarters", playerA: "p1",  playerB: "p9",  scoreA: 3, scoreB: 1 },
-              { id: "tm14", round: "Top 16 / Quarters", playerA: "p8",  playerB: "p6",  scoreA: 3, scoreB: 1 },
-              { id: "tm15", round: "Top 16 / Quarters", playerA: "p5",  playerB: "p4",  scoreA: 3, scoreB: 0 },
-              { id: "tm16", round: "Demi-finale W/L",   playerA: "p10", playerB: "p5",  scoreA: 3, scoreB: 1 },
-              { id: "tm17", round: "Demi-finale W/L",   playerA: "p1",  playerB: "p8",  scoreA: 3, scoreB: 2 },
-              { id: "tm18", round: "Grande Finale",     playerA: "p10", playerB: "p1",  scoreA: 3, scoreB: 2 }
+              { id: "tm9",  round: "Poules",              playerA: "p10", playerB: "p12", scoreA: 3, scoreB: 0 },
+              { id: "tm10", round: "Poules",              playerA: "p9",  playerB: "p7",  scoreA: 3, scoreB: 1 },
+              { id: "tm11", round: "Poules",              playerA: "p4",  playerB: "p12", scoreA: 2, scoreB: 3 },
+              { id: "tm12", round: "Quart de finale W/L", playerA: "p10", playerB: "p2",  scoreA: 3, scoreB: 1 },
+              { id: "tm13", round: "Quart de finale W/L", playerA: "p1",  playerB: "p9",  scoreA: 3, scoreB: 1 },
+              { id: "tm14", round: "Quart de finale W/L", playerA: "p8",  playerB: "p6",  scoreA: 3, scoreB: 1 },
+              { id: "tm15", round: "Quart de finale W/L", playerA: "p5",  playerB: "p4",  scoreA: 3, scoreB: 0 },
+              { id: "tm16", round: "Demi-finale W/L",     playerA: "p10", playerB: "p5",  scoreA: 3, scoreB: 1 },
+              { id: "tm17", round: "Demi-finale W/L",     playerA: "p1",  playerB: "p8",  scoreA: 3, scoreB: 2 },
+              { id: "tm18", round: "Grande Finale",       playerA: "p10", playerB: "p1",  scoreA: 3, scoreB: 2 }
             ]
           }
         ];
@@ -2566,7 +2569,7 @@
           })) : [],
           matches: Array.isArray(t.matches) ? t.matches.map((m) => ({
             id: m.id || uid("tm"),
-            round: String(m.round || "Top 16 / Quarters"),
+            round: String(m.round || "Quart de finale W/L"),
             playerA: m.playerA,
             playerB: m.playerB,
             scoreA: Number(m.scoreA) || 0,
@@ -2666,47 +2669,62 @@
        * 3) Dernière sauvegarde locale valide
        * 4) Jeu de démonstration intégré
        */
-async function loadInitialData() {
-  // 1. Toujours charger la dernière version de ./data.json depuis le serveur
-  // (contourne le cache navigateur avec cache: 'no-store' et un timestamp)
-  try {
-    const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (res.ok) {
-      const remoteJson = await res.json();
-      state = normalizeData(remoteJson);
-      state.isDirtyLocal = false;
-      dataSourceLabel = './data.json';
-      saveLocal();
-      recalculateAll();
-      renderAll();
-      return;
-    }
-  } catch (err) {
-    console.warn('Impossible de charger ./data.json, repli sur la mémoire locale.', err);
-  }
+      async function loadInitialData() {
+        let parsedLocal = null;
+        try {
+          const rawLocal = localStorage.getItem(STORAGE_KEY);
+          if (rawLocal) {
+            const candidate = JSON.parse(rawLocal);
+            if (candidate && Array.isArray(candidate.players)) {
+              parsedLocal = normalizeData(candidate);
+            }
+          }
+        } catch (err) {
+          console.warn("Lecture du brouillon local impossible :", err);
+        }
 
-  // 2. Repli uniquement si ./data.json est inaccessible (ex. hors ligne ou ouverture en fichier local)
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      state = normalizeData(JSON.parse(saved));
-      dataSourceLabel = 'localStorage';
-      recalculateAll();
-      renderAll();
-      return;
-    } catch (err) {
-      console.warn('Erreur lecture localStorage :', err);
-    }
-  }
+        // Conserve en priorité un brouillon modifié localement
+        if (parsedLocal && parsedLocal.isDirtyLocal) {
+          state = parsedLocal;
+          dataSourceLabel = "Brouillon local";
+          selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
+          renderAll();
+          return;
+        }
 
-  // 3. Dernier recours : données démo intégrées
-  state = createDemoData();
-  dataSourceLabel = 'demo';
-  saveLocal();
-  recalculateAll();
-  renderAll();
-}
+        // Tente de charger ./data.json uniquement en contexte HTTP/HTTPS (ex. GitHub Pages)
+        const canFetchRemote = window.location.protocol === "http:" || window.location.protocol === "https:";
+        if (canFetchRemote) {
+          try {
+            const res = await fetch("./data.json", { cache: "no-store" });
+            if (res.ok) {
+              const remoteRaw = await res.json();
+              if (remoteRaw && Array.isArray(remoteRaw.players)) {
+                state = normalizeData({ ...remoteRaw, isDirtyLocal: false });
+                dataSourceLabel = "data.json";
+                saveLocal(false);
+                selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
+                renderAll();
+                return;
+              }
+            }
+          } catch (err) {
+            console.info("Aucun ./data.json accessible, bascule sur les données locales/démo.");
+          }
+        }
 
+        // Repli sur la dernière sauvegarde locale ou les données d'exemple
+        if (parsedLocal) {
+          state = parsedLocal;
+          dataSourceLabel = "Exemples intégrés";
+        } else {
+          state = createDemoData();
+          dataSourceLabel = "Exemples intégrés";
+          saveLocal(false);
+        }
+        selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
+        renderAll();
+      }
 
       /**
        * Force le rechargement de ./data.json à côté de index.html.
@@ -3403,7 +3421,7 @@ async function loadInitialData() {
           dot.classList.add("dirty");
           txt.textContent = "Brouillon local (non exporté) — cliquez sur Exporter data.json pour publier";
         } else if (dataSourceLabel === "data.json") {
-          txt.textContent = "Synchronisé avec la base de donnés";
+          txt.textContent = "Synchronisé avec ./data.json";
         } else {
           dot.classList.add("demo");
           txt.textContent = "Données d'exemple chargées (prêtes à être modifiées ou effacées)";
@@ -4787,7 +4805,7 @@ async function loadInitialData() {
         document.addEventListener("click", () => menu.classList.remove("open"));
 
         const confirmReloadRemote = () => askConfirm(
-          "Update ranks ?",
+          "Recharger ./data.json ?",
           "Cela écrasera votre brouillon local avec le fichier data.json hébergé à côté du site.",
           forceReloadRemoteData,
           "Recharger"
