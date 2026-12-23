@@ -1795,7 +1795,7 @@
           <div class="dropdown-menu" id="data-dropdown-menu">
             <button class="dropdown-item" id="btn-reload-remote">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-              Recharger ./data.json
+              Update ranks
             </button>
             <button class="dropdown-item" id="btn-load-demo">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -2128,7 +2128,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-primary" id="btn-cfg-export">Exporter data.json</button>
               <button class="btn btn-outline-azure" id="btn-cfg-import">Importer un JSON</button>
-              <button class="btn" id="btn-cfg-reload-remote">Update rank</button>
+              <button class="btn" id="btn-cfg-reload-remote">Update ranks</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
               <button class="btn" id="btn-cfg-load-demo">Recharger les données démo</button>
@@ -4787,7 +4787,7 @@ async function loadInitialData() {
         document.addEventListener("click", () => menu.classList.remove("open"));
 
         const confirmReloadRemote = () => askConfirm(
-          "Recharger ./data.json ?",
+          "Update ranks ?",
           "Cela écrasera votre brouillon local avec le fichier data.json hébergé à côté du site.",
           forceReloadRemoteData,
           "Recharger"
