@@ -2128,7 +2128,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-primary" id="btn-cfg-export">Exporter data.json</button>
               <button class="btn btn-outline-azure" id="btn-cfg-import">Importer un JSON</button>
-              <button class="btn" id="btn-cfg-reload-remote">Recharger ./data.json</button>
+              <button class="btn" id="btn-cfg-reload-remote">Update rank</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
               <button class="btn" id="btn-cfg-load-demo">Recharger les données démo</button>
@@ -2666,62 +2666,47 @@
        * 3) Dernière sauvegarde locale valide
        * 4) Jeu de démonstration intégré
        */
-      async function loadInitialData() {
-        let parsedLocal = null;
-        try {
-          const rawLocal = localStorage.getItem(STORAGE_KEY);
-          if (rawLocal) {
-            const candidate = JSON.parse(rawLocal);
-            if (candidate && Array.isArray(candidate.players)) {
-              parsedLocal = normalizeData(candidate);
-            }
-          }
-        } catch (err) {
-          console.warn("Lecture du brouillon local impossible :", err);
-        }
+async function loadInitialData() {
+  // 1. Toujours charger la dernière version de ./data.json depuis le serveur
+  // (contourne le cache navigateur avec cache: 'no-store' et un timestamp)
+  try {
+    const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const remoteJson = await res.json();
+      state = normalizeData(remoteJson);
+      state.isDirtyLocal = false;
+      dataSourceLabel = './data.json';
+      saveLocal();
+      recalculateAll();
+      renderAll();
+      return;
+    }
+  } catch (err) {
+    console.warn('Impossible de charger ./data.json, repli sur la mémoire locale.', err);
+  }
 
-        // Conserve en priorité un brouillon modifié localement
-        if (parsedLocal && parsedLocal.isDirtyLocal) {
-          state = parsedLocal;
-          dataSourceLabel = "Brouillon local";
-          selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
-          renderAll();
-          return;
-        }
+  // 2. Repli uniquement si ./data.json est inaccessible (ex. hors ligne ou ouverture en fichier local)
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      state = normalizeData(JSON.parse(saved));
+      dataSourceLabel = 'localStorage';
+      recalculateAll();
+      renderAll();
+      return;
+    } catch (err) {
+      console.warn('Erreur lecture localStorage :', err);
+    }
+  }
 
-        // Tente de charger ./data.json uniquement en contexte HTTP/HTTPS (ex. GitHub Pages)
-        const canFetchRemote = window.location.protocol === "http:" || window.location.protocol === "https:";
-        if (canFetchRemote) {
-          try {
-            const res = await fetch("./data.json", { cache: "no-store" });
-            if (res.ok) {
-              const remoteRaw = await res.json();
-              if (remoteRaw && Array.isArray(remoteRaw.players)) {
-                state = normalizeData({ ...remoteRaw, isDirtyLocal: false });
-                dataSourceLabel = "data.json";
-                saveLocal(false);
-                selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
-                renderAll();
-                return;
-              }
-            }
-          } catch (err) {
-            console.info("Aucun ./data.json accessible, bascule sur les données locales/démo.");
-          }
-        }
+  // 3. Dernier recours : données démo intégrées
+  state = createDemoData();
+  dataSourceLabel = 'demo';
+  saveLocal();
+  recalculateAll();
+  renderAll();
+}
 
-        // Repli sur la dernière sauvegarde locale ou les données d'exemple
-        if (parsedLocal) {
-          state = parsedLocal;
-          dataSourceLabel = "Exemples intégrés";
-        } else {
-          state = createDemoData();
-          dataSourceLabel = "Exemples intégrés";
-          saveLocal(false);
-        }
-        selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
-        renderAll();
-      }
 
       /**
        * Force le rechargement de ./data.json à côté de index.html.
