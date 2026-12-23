@@ -952,6 +952,18 @@
       display: block;
     }
 
+    .main-icon-wrap.main-icon-lg {
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .main-icon-wrap.main-icon-lg img {
+      object-fit: cover;
+      object-position: center top;
+    }
+
     .main-icon-fallback {
       width: 100%;
       height: 100%;
@@ -1039,6 +1051,10 @@
       vertical-align: middle;
     }
 
+    #ranking-table tbody td {
+      padding: 8px 14px;
+    }
+
     /* Rank Badge */
     .rank-cell {
       display: flex;
@@ -1069,18 +1085,20 @@
       box-shadow: var(--rank1-shadow);
     }
 
+    /* Médailles argent (#2) et bronze (#3) */
     .rank-2 {
       background: var(--silver-soft);
-      border-color: #94A3B8;
+      border-color: var(--silver-border);
       color: var(--silver);
     }
 
     .rank-3 {
       background: var(--bronze-soft);
-      border-color: #EA580C;
+      border-color: var(--bronze-border);
       color: var(--bronze);
     }
 
+    /* Pastilles colorées de variation de rang (+1 / -1 / —) */
     .delta-pill {
       font-size: 11px;
       font-weight: 700;
@@ -1095,18 +1113,34 @@
     .delta-down { color: var(--red); background: var(--red-soft); }
     .delta-flat { color: var(--text-dim); background: var(--neutral-soft); }
 
-    /* Player Cell: 2 lignes bien lisibles (Drapeau + Pseudo / Main + Tag) */
+    /* Player Cell: Identité (Drapeau + Pseudo / Tag centré) + grand visuel du main */
     .player-info {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      max-width: 235px;
+    }
+
+    .player-identity {
+      flex: 1;
+      min-width: 100px;
+      display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .player-line-1 {
       display: flex;
       align-items: center;
-      gap: 9px;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
       line-height: 1.15;
+      white-space: nowrap;
     }
 
     .player-name {
@@ -1115,10 +1149,16 @@
       color: var(--text);
     }
 
+    .player-info .player-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .player-line-2 {
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 6px;
       line-height: 1.1;
     }
 
@@ -1132,6 +1172,11 @@
       border-radius: 4px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+    }
+
+    .player-info .player-tag {
+      padding: 2px 10px;
+      border-radius: 5px;
     }
 
     /* 5 derniers résultats (pastilles style FIFA — = gris si égalité/aucun résultat) */
@@ -2332,14 +2377,14 @@
         }
         return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}"><span class="flag-fallback">${code}</span></span>`;
       }
-
-      function renderMainIconHtml(player, size = 24) {
+      function renderMainIconHtml(player, size = 24, extraClass = "") {
         const mainName = player?.main || "?";
         const slug = (player?.mainSlug || slugifyMain(mainName)).trim();
         const bg = player?.color || deterministicColor(mainName);
         const init = escapeHtml(mainInitials(mainName));
-        const fontSize = Math.max(9, Math.round(size * 0.4));
-        return `<span class="main-icon-wrap" style="width:${size}px;height:${size}px;" title="${escapeHtml(mainName)}">
+        const fontSize = Math.max(9, Math.round(size * 0.38));
+        const cls = extraClass ? `main-icon-wrap ${extraClass}` : "main-icon-wrap";
+        return `<span class="${cls}" style="width:${size}px;height:${size}px;" title="${escapeHtml(mainName)}">
           <img src="assets/mains/${escapeHtml(slug)}.png" alt="${escapeHtml(mainName)}"
             onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
           <span class="main-icon-fallback" style="display:none;background:${escapeHtml(bg)};font-size:${fontSize}px;">${init}</span>
@@ -3574,14 +3619,14 @@
               </td>
               <td>
                 <div class="player-info">
-                  <div class="player-line-1">
-                    ${renderFlagHtml(p, 28, 19)}
-                    <span class="player-name">${escapeHtml(p.name)}</span>
+                  <div class="player-identity">
+                    <div class="player-line-1">
+                      ${renderFlagHtml(p, 28, 19)}
+                      <span class="player-name">${escapeHtml(p.name)}</span>
+                    </div>
+                    ${p.tag ? `<div class="player-line-2"><span class="player-tag">${escapeHtml(p.tag)}</span></div>` : ""}
                   </div>
-                  <div class="player-line-2">
-                    ${renderMainIconHtml(p, 24)}
-                    ${p.tag ? `<span class="player-tag">${escapeHtml(p.tag)}</span>` : ""}
-                  </div>
+                  ${renderMainIconHtml(p, 56, "main-icon-lg")}
                 </div>
               </td>
               <td class="num tabular" title="Volatilité σ = ${row.sigma.toFixed(4)}">
