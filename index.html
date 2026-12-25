@@ -2141,6 +2141,14 @@
           </div>
         </div>
       </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <span class="card-title">Pondération Glicko-2 par tour de tournoi</span>
+          <span style="font-size:12px;color:var(--text-muted);">Multiplie le poids <code>w</code> du match dans la mise à jour Glicko-2 (1.00 = poids standard)</span>
+        </div>
+        <div class="form-grid" id="cfg-round-weights-grid"></div>
+      </div>
     </section>
 
   </main>
@@ -2221,6 +2229,7 @@ const SSBU_CHARACTERS = [
 
       const ROUNDS = [
         "Poules",
+        "Seizième de finale W/L",
         "Huitième de finale W/L",
         "Quart de finale W/L",
         "Demi-finale W/L",
@@ -2247,6 +2256,7 @@ const SSBU_CHARACTERS = [
           "Losers Round 1": 0.90,
           "Losers Round 2": 1.00,
           "Losers Round 3": 1.15,
+          "Seizième de finale W/L": 0.90,
           "Huitième de finale W/L": 1.00,
           "Quart de finale W/L": 1.15,
           "Demi-finale W/L": 1.35,
@@ -2315,7 +2325,7 @@ const SSBU_CHARACTERS = [
         { name: "Liechtenstein", continent: "Europe", wiki: "4/47/Flag_of_Liechtenstein.svg" },
         { name: "Chypre", continent: "Europe", wiki: "d/d4/Flag_of_Cyprus.svg" },
         { name: "Malte", continent: "Europe", wiki: "7/73/Flag_of_Malta.svg" },
-        // Amérique
+        // Amérique / Océanie 
         { name: "États-Unis", continent: "Amérique", wiki: "a/a4/Flag_of_the_United_States.svg" },
         { name: "Canada", continent: "Amérique", wiki: "d/d9/Flag_of_Canada_%28Pantone%29.svg" },
         { name: "Mexique", continent: "Amérique", wiki: "f/fc/Flag_of_Mexico.svg" },
@@ -2324,7 +2334,7 @@ const SSBU_CHARACTERS = [
         { name: "Chili", continent: "Amérique", wiki: "7/78/Flag_of_Chile.svg" },
         { name: "Colombie", continent: "Amérique", wiki: "2/21/Flag_of_Colombia.svg" },
         { name: "Pérou", continent: "Amérique", wiki: "c/cf/Flag_of_Peru.svg" },
-        // Asie / Océanie / Afrique
+        // Asie / Afrique
         { name: "Japon", continent: "Asie", wiki: "9/9e/Flag_of_Japan.svg" },
         { name: "Corée du Sud", continent: "Asie", wiki: "0/09/Flag_of_South_Korea.svg" },
         { name: "Chine", continent: "Asie", wiki: "f/fa/Flag_of_the_People%27s_Republic_of_China.svg" },
@@ -2371,6 +2381,12 @@ const SSBU_CHARACTERS = [
         return String(str ?? "").replace(/[&<>"']/g, (m) => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         }[m]));
+      }
+
+      function getPlayersSortedByName() {
+        return [...state.players].sort((a, b) =>
+          (a.name || "").localeCompare(b.name || "", "fr", { sensitivity: "base", numeric: true })
+        );
       }
 
       function renderFlagHtml(player, width = 28, height = 19) {
@@ -2533,7 +2549,7 @@ const SSBU_CHARACTERS = [
           tournaments,
           singlesMatches,
           adjustments,
-          settings: { ...DEFAULT_SETTINGS }
+          settings: { ...DEFAULT_SETTINGS, roundWeights: { ...DEFAULT_SETTINGS.roundWeights } }
         };
       }
 
@@ -3732,7 +3748,7 @@ const SSBU_CHARACTERS = [
         const t = state.tournaments.find((x) => x.id === selectedTourneyId);
         if (!t) return;
 
-        const playerOptions = state.players.map((p) =>
+        const playerOptions = getPlayersSortedByName().map((p) =>
           `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.main)})</option>`
         ).join("");
 
@@ -3777,25 +3793,7 @@ const SSBU_CHARACTERS = [
                     ${ROUNDS.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)} (×${(state.settings.roundWeights?.[r] ?? 1).toFixed(2)})</option>`).join("")}
                   </select>
                 </div>
-          <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;font-size:12px;color:var(--text-muted);line-height:1.55;">
-              <strong style="color:var(--text);">Mettre à jour le site pour tous les visiteurs :</strong><br/>
-              Modifiez vos joueurs et résultats ici → cliquez sur <strong>Exporter data.json</strong> → remplacez le fichier <code>data.json</code> placé à côté de <code>index.html</code> dans votre dépôt GitHub Pages.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:16px;">
-        <div class="card-header">
-          <span class="card-title">Pondération Glicko-2 par tour de tournoi</span>
-          <span style="font-size:12px;color:var(--text-muted);">Multiplie le poids <code>w</code> du match dans la mise à jour Glicko-2 (1.00 = poids standard)</span>
-        </div>
-        <div class="form-grid" id="cfg-round-weights-grid"></div>
-      </div>
-    </section>
-
-  </main>
-
+                <div class="field">
                   <label for="m-pa">Joueur A</label>
                   <select class="select" id="m-pa">${playerOptions}</select>
                 </div>
@@ -4050,7 +4048,7 @@ const SSBU_CHARACTERS = [
       function renderSinglesSubTab() {
         const el = document.getElementById("evsub-singles");
         const pct = Math.round(state.settings.friendlyWeight * 100);
-        const pOpts = state.players.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+        const pOpts = getPlayersSortedByName().map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
         const sorted = [...state.singlesMatches].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
         const rowsHtml = sorted.map((m) => {
@@ -4152,7 +4150,7 @@ const SSBU_CHARACTERS = [
       // SOUS-VUE AJUSTEMENTS MANUELS (+/-)
       // ============================================================
       function openAdjustmentModal(preselectedPid = null) {
-        const pOpts = state.players.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === preselectedPid ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("");
+        const pOpts = getPlayersSortedByName().map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === preselectedPid ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("");
         openFormModal(
           "Nouvel ajustement manuel (+/-)",
           `
@@ -4189,7 +4187,7 @@ const SSBU_CHARACTERS = [
 
       function renderAdjustmentsSubTab() {
         const el = document.getElementById("evsub-adjustments");
-        const pOpts = state.players.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+        const pOpts = getPlayersSortedByName().map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
         const sorted = [...state.adjustments].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
         const rowsHtml = sorted.map((a) => {
@@ -4902,7 +4900,7 @@ const SSBU_CHARACTERS = [
               tournaments: [],
               singlesMatches: [],
               adjustments: [],
-              settings: { ...DEFAULT_SETTINGS }
+              settings: { ...DEFAULT_SETTINGS, roundWeights: { ...DEFAULT_SETTINGS.roundWeights } }
             };
             selectedTourneyId = null;
             saveLocal(true);
