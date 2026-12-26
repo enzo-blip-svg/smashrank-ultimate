@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:52:54.506Z",
+  "updatedAt": "2026-12-26T21:07:12.159Z",
   "players": [
     {
       "id": "p_my0c1mpw_z4dtt",
@@ -169,7 +169,7 @@
       "continent": "Europe",
       "flagUrl": "",
       "main": "Rosalina & Luma",
-      "mainSlug": "alex",
+      "mainSlug": "Rosalina & Luma",
       "secondaries": "",
       "color": "#7eb7e2",
       "initialRating": 500,
@@ -515,9 +515,9 @@
     },
     {
       "id": "p_my0p9kbw_9db4m",
-      "name": "Parco f",
+      "name": "Parco F",
       "tag": "AFG",
-      "country": "Afrique du sud",
+      "country": "Afrique du Sud",
       "continent": "Afrique",
       "flagUrl": "",
       "main": "Peach",
@@ -915,7 +915,7 @@
     },
     {
       "id": "p_my0qfjk7_he03b",
-      "name": "Vityligo",
+      "name": "Vitylgo",
       "tag": "",
       "country": "Pays-Bas",
       "continent": "Europe",
@@ -1024,22 +1024,618 @@
       "initialRd": 350,
       "legacyWins": 0,
       "legacyBestPlace": null
+    },
+    {
+      "id": "p_my4rckw6_xtg14",
+      "name": "Sky",
+      "tag": "TWPR",
+      "country": "Taïwan",
+      "continent": "Asie",
+      "main": "Pyra & Mythra",
+      "mainSlug": "pyra-mythra",
+      "secondaries": "",
+      "flagUrl": "",
+      "color": "#a7ceec",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
+    },
+    {
+      "id": "p_my4s6rqi_vpuns",
+      "name": "NightPixL",
+      "tag": "LG",
+      "country": "Sainte-Catherine",
+      "continent": "Amérique",
+      "main": "Kirby",
+      "mainSlug": "kirby",
+      "secondaries": "",
+      "flagUrl": "",
+      "color": "#646c73",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
+    },
+    {
+      "id": "p_my4tx6kq_218a5",
+      "name": "MasteRia.",
+      "tag": "VNS",
+      "country": "Colombie",
+      "continent": "Amérique",
+      "main": "Lucina",
+      "mainSlug": "lucina",
+      "secondaries": "",
+      "flagUrl": "",
+      "color": "#eab82e",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
     }
   ],
   "tournaments": [
     {
       "id": "t_my0c3lpu_4hzdi",
       "name": "Osaka-Summit #1",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "tier": "S",
       "location": "Japon",
       "placements": [],
-      "matches": []
+      "matches": [
+        {
+          "id": "tm_my4v0h8r_580rw",
+          "round": "Seizième de finale",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0q65ju_8vnil",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4v3jib_rlvb0",
+          "round": "Seizième de finale",
+          "playerA": "p_my0ntpf6_ey7k6",
+          "playerB": "p_my0nwi1m_1h4up",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4v65op_xq9sm",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pok2v_i8f3u",
+          "playerB": "p_my0c2tvf_gujts",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4v6xd4_x5730",
+          "round": "Seizième de finale",
+          "playerA": "p_my0q8j4g_h3roo",
+          "playerB": "p_my0qd3p4_gqp8s",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4v8128_gblla",
+          "round": "Seizième de finale",
+          "playerA": "p_my0p9kbw_9db4m",
+          "playerB": "p_my0pjqup_p17oy",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4v8mpj_zmrz7",
+          "round": "Seizième de finale",
+          "playerA": "p_my0p5bh9_l23gw",
+          "playerB": "p_my0qon4l_ndcvk",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4v9djr_mvdtu",
+          "round": "Seizième de finale",
+          "playerA": "p_my0orl01_v3h16",
+          "playerB": "p_my0olwtv_hgx38",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4v9x1z_ydeft",
+          "round": "Seizième de finale",
+          "playerA": "p_my0ob3q7_801xq",
+          "playerB": "p_my0of7qd_mrmzm",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4vape7_q2ahv",
+          "round": "Seizième de finale",
+          "playerA": "p_my0qqin0_ikd1u",
+          "playerB": "p_my0p1ws6_6tgqp",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4vbmli_macqg",
+          "round": "Seizième de finale",
+          "playerA": "p_my0o495z_0j3jr",
+          "playerB": "p_my0c1mpw_z4dtt",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4vd1a5_6rnyu",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pr71b_9jlb0",
+          "playerB": "p_my0nl8im_ul96c",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4vdg9y_v7u7b",
+          "round": "Seizième de finale",
+          "playerA": "p_my0omzyr_hhxz5",
+          "playerB": "p_my0q3cfu_dshj9",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4vg6qc_hn6wd",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0q7nea_eoaej",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4vhtno_ijr58",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pf34y_i9u02",
+          "playerB": "p_my0ns2cj_dzzup",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4viak4_0ct34",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0qexgf_zru1h",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4vitro_pkwaw",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pxcfs_c2ptm",
+          "playerB": "p_my0pn393_3bqbh",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4vjti4_r1qfu",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0ntpf6_ey7k6",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4vlq9u_0o5d9",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pok2v_i8f3u",
+          "playerB": "p_my0qd3p4_gqp8s",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4vxb1a_rtezd",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0p9kbw_9db4m",
+          "playerB": "p_my0p5bh9_l23gw",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4vy1z9_ikshy",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0orl01_v3h16",
+          "playerB": "p_my0ob3q7_801xq",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4vyfiu_vlula",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0p1ws6_6tgqp",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4vyw40_r3gzk",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0omzyr_hhxz5",
+          "playerB": "p_my0pr71b_9jlb0",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4vzrth_3xrdg",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0pd1ks_7dw86",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4w0n44_nkw9n",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pn393_3bqbh",
+          "playerB": "p_my0ns2cj_dzzup",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4w2ru4_xtz74",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0pok2v_i8f3u",
+          "playerB": "p_my0o6ne7_o8dc7",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4w3tkm_ahmc7",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0orl01_v3h16",
+          "playerB": "p_my0p9kbw_9db4m",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4w4v43_x5eif",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0omzyr_hhxz5",
+          "playerB": "p_my0c1mpw_z4dtt",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4w5l6c_oszzm",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0pn393_3bqbh",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4w7npm_t3nti",
+          "round": "Losers Round 1",
+          "playerA": "p_my0ns2cj_dzzup",
+          "playerB": "p_my0qd3p4_gqp8s",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4w84z6_mgm1m",
+          "round": "Losers Round 1",
+          "playerA": "p_my0p5bh9_l23gw",
+          "playerB": "p_my0ob3q7_801xq",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4w8w96_8z7t2",
+          "round": "Losers Round 1",
+          "playerA": "p_my0p1ws6_6tgqp",
+          "playerB": "p_my0pr71b_9jlb0",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4wblyq_wpp49",
+          "round": "Losers Round 1",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0ntpf6_ey7k6",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4wcjbs_ropfm",
+          "round": "Demi-finale W/L",
+          "playerA": "p_my0pok2v_i8f3u",
+          "playerB": "p_my0orl01_v3h16",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
     },
     {
       "id": "t_my0r1340_sv6f9",
-      "name": "Japan-Summit #1",
-      "date": "2026-12-20",
+      "name": "Japan-Worlds #1",
+      "date": "2026-10-29",
+      "tier": "A",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0c1mpw_z4dtt",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0qexgf_zru1h",
+          "place": "2"
+        },
+        {
+          "playerId": "p_my0o6ne7_o8dc7",
+          "place": "3"
+        },
+        {
+          "playerId": "p_my0olwtv_hgx38",
+          "place": "4"
+        }
+      ],
+      "matches": [
+        {
+          "id": "tm_my4skmek_qtg5h",
+          "round": "Seizième de finale",
+          "playerA": "p_my0ntpf6_ey7k6",
+          "playerB": "p_my0q65ju_8vnil",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4sm2wz_cxhsh",
+          "round": "Seizième de finale",
+          "playerA": "p_my0nl8im_ul96c",
+          "playerB": "p_my0o6ne7_o8dc7",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4smxoc_vjyne",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pjqup_p17oy",
+          "playerB": "p_my0pzbjw_veo98",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4so44y_rfked",
+          "round": "Seizième de finale",
+          "playerA": "p_my0oz7d2_1uy3v",
+          "playerB": "p_my0p5bh9_l23gw",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4spi7m_nxoqf",
+          "round": "Seizième de finale",
+          "playerA": "p_my0qmfcm_gnuwa",
+          "playerB": "p_my0nwi1m_1h4up",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4ssda1_25rqp",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0c1mpw_z4dtt",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4stdo1_2qvpa",
+          "round": "Seizième de finale",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0of7qd_mrmzm",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4su0io_uxxlg",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pn393_3bqbh",
+          "playerB": "p_my0pr71b_9jlb0",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4susk0_82vg1",
+          "round": "Seizième de finale",
+          "playerA": "p_my0olwtv_hgx38",
+          "playerB": "p_my0q7nea_eoaej",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4svjw9_d47xa",
+          "round": "Seizième de finale",
+          "playerA": "p_my0ob3q7_801xq",
+          "playerB": "p_my0peasb_2miu4",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4swcm8_c8lim",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0o495z_0j3jr",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4sx7sf_9o9vg",
+          "round": "Seizième de finale",
+          "playerA": "p_my0orl01_v3h16",
+          "playerB": "p_my0q1ww3_6cfet",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4sxl0f_w5h7u",
+          "round": "Seizième de finale",
+          "playerA": "p_my0qexgf_zru1h",
+          "playerB": "p_my4rckw6_xtg14",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4t0kfb_0sexw",
+          "round": "Seizième de finale",
+          "playerA": "p_my0q8j4g_h3roo",
+          "playerB": "p_my0pxcfs_c2ptm",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4t1aiu_gr3ek",
+          "round": "Seizième de finale",
+          "playerA": "p_my0ns2cj_dzzup",
+          "playerB": "p_my0q3cfu_dshj9",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4t37id_lfbbs",
+          "round": "Seizième de finale",
+          "playerA": "p_my0p9kbw_9db4m",
+          "playerB": "p_my0omzyr_hhxz5",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4t6a7o_anz6n",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0ntpf6_ey7k6",
+          "playerB": "p_my0p9kbw_9db4m",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4t6wmj_do3it",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0pjqup_p17oy",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4t7l24_zom95",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0p5bh9_l23gw",
+          "playerB": "p_my0nwi1m_1h4up",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4t83ur_0imvq",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4t8tbf_ye8z8",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pn393_3bqbh",
+          "playerB": "p_my0olwtv_hgx38",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4t98xw_g0q0a",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0ob3q7_801xq",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4t9iiz_8ta22",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0q1ww3_6cfet",
+          "playerB": "p_my0qexgf_zru1h",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4ta4gb_vz7oh",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0q8j4g_h3roo",
+          "playerB": "p_my0ns2cj_dzzup",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4tagxu_2z6v7",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0ntpf6_ey7k6",
+          "playerB": "p_my0o6ne7_o8dc7",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4tb217_0bwjp",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0p5bh9_l23gw",
+          "playerB": "p_my0c1mpw_z4dtt",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4tc0sy_awv0r",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0olwtv_hgx38",
+          "playerB": "p_my0ob3q7_801xq",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4tca8q_sdu1p",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0qexgf_zru1h",
+          "playerB": "p_my0q8j4g_h3roo",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4tcsch_g6l8g",
+          "round": "Demi-finale W/L",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0c1mpw_z4dtt",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4tdn0p_zx7ec",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0olwtv_hgx38",
+          "playerB": "p_my0qexgf_zru1h",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4te0m0_5mgmm",
+          "round": "Poules",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0olwtv_hgx38",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4tevgx_jfuv3",
+          "round": "Grande Finale",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0qexgf_zru1h",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    {
+      "id": "t_my4m2zcl_2sce5",
+      "name": "Japan-Worlds #2",
+      "date": "2026-12-21",
       "tier": "A",
       "location": "Japon",
       "placements": [
@@ -1062,7 +1658,7 @@
       ],
       "matches": [
         {
-          "id": "tm_my4jdv78_g3ybe",
+          "id": "tm_my4qns5i_7e5hc",
           "round": "Grande Finale",
           "playerA": "p_my0c1mpw_z4dtt",
           "playerB": "p_my0opd5u_g7tea",
@@ -1070,53 +1666,379 @@
           "scoreB": 1
         },
         {
-          "id": "tm_my4jgo3b_r2ix9",
+          "id": "tm_my4qoz1q_y4lu0",
           "round": "Finale W/L",
-          "playerA": "p_my0pjqup_p17oy",
-          "playerB": "p_my0q8j4g_h3roo",
-          "scoreA": 2,
-          "scoreB": 3
-        },
-        {
-          "id": "tm_my4jhsl8_wpps7",
-          "round": "Demi-finale W/L",
-          "playerA": "p_my0pjqup_p17oy",
-          "playerB": "p_my0opd5u_g7tea",
-          "scoreA": 0,
-          "scoreB": 3
-        },
-        {
-          "id": "tm_my4jitbe_16evk",
-          "round": "Demi-finale W/L",
           "playerA": "p_my0q8j4g_h3roo",
-          "playerB": "p_my0c1mpw_z4dtt",
-          "scoreA": 0,
-          "scoreB": 3
+          "playerB": "p_my0pjqup_p17oy",
+          "scoreA": 3,
+          "scoreB": 2
         },
         {
-          "id": "tm_my4jn3pk_mo0nv",
+          "id": "tm_my4qviss_baalb",
+          "round": "Demi-finale W/L",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0q8j4g_h3roo",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4qvvmj_tdo7i",
+          "round": "Demi-finale W/L",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0pjqup_p17oy",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4qwcii_j3ra9",
           "round": "Quart de finale W/L",
-          "playerA": "p_my0o6ne7_o8dc7",
-          "playerB": "p_my0opd5u_g7tea",
-          "scoreA": 1,
-          "scoreB": 3
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0o6ne7_o8dc7",
+          "scoreA": 3,
+          "scoreB": 1
         },
         {
-          "id": "tm_my4jotn6_htlz9",
+          "id": "tm_my4qxj23_g29qc",
           "round": "Quart de finale W/L",
           "playerA": "p_my0pjqup_p17oy",
           "playerB": "p_my0orl01_v3h16",
           "scoreA": 3,
           "scoreB": 1
+        },
+        {
+          "id": "tm_my4qyj8i_o2weo",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0pxcfs_c2ptm",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4r13td_62jh0",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0q8j4g_h3roo",
+          "playerB": "p_my0qexgf_zru1h",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4r3oog_7tvbu",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pjqup_p17oy",
+          "playerB": "p_my0ntpf6_ey7k6",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4r4e9b_f782i",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0of7qd_mrmzm",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4r59pz_d63sn",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0orl01_v3h16",
+          "playerB": "p_my0p5bh9_l23gw",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4r5w87_5126p",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pjqup_p17oy",
+          "playerB": "p_my0peasb_2miu4",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4r77zq_i7p5o",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0pxcfs_c2ptm",
+          "playerB": "p_my0pu2lr_0uedu",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4r89k7_629wl",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0pn393_3bqbh",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4r9ipi_qxaxr",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0q8j4g_h3roo",
+          "playerB": "p_my0pd1ks_7dw86",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4rda18_o0v0o",
+          "round": "Huitième de finale W/L",
+          "playerA": "p_my0qexgf_zru1h",
+          "playerB": "p_my0qd3p4_gqp8s",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4rhr98_jh9on",
+          "round": "Seizième de finale",
+          "playerA": "p_my0ntpf6_ey7k6",
+          "playerB": "p_my0o495z_0j3jr",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4rix8z_c9e75",
+          "round": "Seizième de finale",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0ob3q7_801xq",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4rntm2_ss5bm",
+          "round": "Seizième de finale",
+          "playerA": "p_my0of7qd_mrmzm",
+          "playerB": "p_my0olwtv_hgx38",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4rpcbc_3vv0n",
+          "round": "Seizième de finale",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0omzyr_hhxz5",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4ryxo5_ndgd5",
+          "round": "Seizième de finale",
+          "playerA": "p_my0peasb_2miu4",
+          "playerB": "p_my0p9kbw_9db4m",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4s0mjg_g3kmc",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pjqup_p17oy",
+          "playerB": "p_my0pok2v_i8f3u",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4s1tgz_3u5dq",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0pr71b_9jlb0",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4s3vxm_ki3rq",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pxcfs_c2ptm",
+          "playerB": "p_my0pzbjw_veo98",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4s4xay_dacyn",
+          "round": "Seizième de finale",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0q1ww3_6cfet",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4s7x8p_m3zir",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pn393_3bqbh",
+          "playerB": "p_my0q3cfu_dshj9",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4s9wyo_7ty9e",
+          "round": "Seizième de finale",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0q65ju_8vnil",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "tm_my4sak14_d68iz",
+          "round": "Seizième de finale",
+          "playerA": "p_my0q7nea_eoaej",
+          "playerB": "p_my0q8j4g_h3roo",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4sbm6p_iu68q",
+          "round": "Seizième de finale",
+          "playerA": "p_my0c2tvf_gujts",
+          "playerB": "p_my0qd3p4_gqp8s",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4scb2f_ktb1f",
+          "round": "Seizième de finale",
+          "playerA": "p_my0qexgf_zru1h",
+          "playerB": "p_my0ns2cj_dzzup",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "tm_my4segcn_6gqrd",
+          "round": "Seizième de finale",
+          "playerA": "p_my0orl01_v3h16",
+          "playerB": "p_my0nl8im_ul96c",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4sf6l2_qu1i7",
+          "round": "Seizième de finale",
+          "playerA": "p_my0p5bh9_l23gw",
+          "playerB": "p_my0p1ws6_6tgqp",
+          "scoreA": 3,
+          "scoreB": 1
         }
       ]
+    },
+    {
+      "id": "t_my4ttzer_5q161",
+      "name": "Last Push Summer-26 #6",
+      "date": "2026-08-22",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pu2lr_0uedu",
+          "place": "2"
+        }
+      ],
+      "matches": []
+    },
+    {
+      "id": "t_my4u0kfc_iayxg",
+      "name": "Last Push Summer-26 #5",
+      "date": "2026-08-15",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pu2lr_0uedu",
+          "place": "2"
+        }
+      ],
+      "matches": []
+    },
+    {
+      "id": "t_my4u622l_su9wq",
+      "name": "Last Push Summer-26 #4",
+      "date": "2026-08-08",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pu2lr_0uedu",
+          "place": "2"
+        }
+      ],
+      "matches": []
+    },
+    {
+      "id": "t_my4u8tgd_inh7v",
+      "name": "Last Push Summer-26 #3",
+      "date": "2026-08-01",
+      "tier": "B",
+      "location": "États-Unis",
+      "placements": [
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "2"
+        }
+      ],
+      "matches": []
+    },
+    {
+      "id": "t_my4us5gm_dcs1e",
+      "name": "Last Push Summer-26 #2",
+      "date": "2026-07-25",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0c1mpw_z4dtt",
+          "place": "2"
+        }
+      ],
+      "matches": []
+    },
+    {
+      "id": "t_my4uu0kc_liyy8",
+      "name": "Last Push Summer-26 #1",
+      "date": "2026-07-18",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0omzyr_hhxz5",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "2"
+        }
+      ],
+      "matches": []
     }
   ],
   "singlesMatches": [
     {
-      "id": "s_my0qzdk2_7sccv",
-      "date": "2026-12-23",
+      "id": "s_my4tmfcu_xwvcd",
+      "date": "2026-07-16",
       "category": "Showmatch",
+      "playerA": "p_my0pd1ks_7dw86",
+      "playerB": "p_my0opd5u_g7tea",
+      "scoreA": 1,
+      "scoreB": 0,
+      "note": ""
+    },
+    {
+      "id": "s_my4tqpyr_lt0rd",
+      "date": "2026-12-22",
+      "category": "Session",
       "playerA": "p_my0pd1ks_7dw86",
       "playerB": "p_my0c2tvf_gujts",
       "scoreA": 3,
@@ -1130,7 +2052,7 @@
     "defaultRd": 350,
     "defaultSigma": 0.06,
     "tau": 0.5,
-    "friendlyWeight": 0.5,
+    "friendlyWeight": 0.2,
     "setDiffBonus": true,
     "roundWeights": {
       "Poules": 0.75,
