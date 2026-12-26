@@ -2443,16 +2443,61 @@
         return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}"><span class="flag-fallback">${code}</span></span>`;
       }
 
+      /**
+       * Construit la liste ordonnée des noms de fichiers candidats (sans extension)
+       * pour gérer les écarts de casse (ex. Diddy-kong.png vs diddy-kong.png) ou un .png saisi en double.
+       */
+      function getMainIconCandidates(player) {
+        const mainName = player?.main || "";
+        const rawSlug = String(player?.mainSlug || "").trim().replace(/\.png$/i, "");
+        const lowerSlug = slugifyMain(rawSlug || mainName);
+        const mainLower = slugifyMain(mainName);
+        const capFirst = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+        const list = [];
+        const add = (val) => {
+          const clean = String(val || "").trim();
+          if (clean && !list.includes(clean)) list.push(clean);
+        };
+        add(rawSlug);
+        add(lowerSlug);
+        add(mainLower);
+        add(capFirst(lowerSlug));
+        add(capFirst(mainLower));
+        return list;
+      }
+
+      /**
+       * Gestionnaire de secours séquentiel pour les icônes PNG de personnages :
+       * teste les variantes restantes avant d'afficher le badge d'initiales.
+       */
+      window.__handleMainIconError = function (img) {
+        const queue = (img.dataset.fallbacks || "").split("|").filter(Boolean);
+        if (queue.length > 0) {
+          const next = queue.shift();
+          img.dataset.fallbacks = queue.join("|");
+          img.src = `assets/mains/${encodeURIComponent(next)}.png`;
+          return;
+        }
+        img.onerror = null;
+        img.style.display = "none";
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = "inline-flex";
+        }
+      };
+
       function renderMainIconHtml(player, size = 24, extraClass = "") {
         const mainName = player?.main || "?";
-        const slug = (player?.mainSlug || slugifyMain(mainName)).trim();
+        const candidates = getMainIconCandidates(player);
+        const first = candidates[0] || slugifyMain(mainName) || "unknown";
+        const rest = candidates.slice(1);
         const bg = player?.color || deterministicColor(mainName);
         const init = escapeHtml(mainInitials(mainName));
         const fontSize = Math.max(9, Math.round(size * 0.38));
         const cls = extraClass ? `main-icon-wrap ${extraClass}` : "main-icon-wrap";
         return `<span class="${cls}" style="width:${size}px;height:${size}px;" title="${escapeHtml(mainName)}">
-          <img src="assets/mains/${escapeHtml(slug)}.png" alt="${escapeHtml(mainName)}"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <img src="assets/mains/${escapeHtml(encodeURIComponent(first))}.png" alt="${escapeHtml(mainName)}"
+            data-fallbacks="${escapeHtml(rest.join("|"))}"
+            onerror="window.__handleMainIconError(this)" />
           <span class="main-icon-fallback" style="display:none;background:${escapeHtml(bg)};font-size:${fontSize}px;">${init}</span>
         </span>`;
       }
@@ -4433,8 +4478,9 @@
 
         document.getElementById("p-continent").value = p.continent || "Europe";
         document.getElementById("p-main").value = p.main || "";
-        document.getElementById("p-main-slug").value = p.mainSlug || "";
-        document.getElementById("p-slug-preview").textContent = `assets/mains/${p.mainSlug || slugifyMain(p.main) || "..."}.png`;
+        const autoMainSlug = slugifyMain(p.main);
+        document.getElementById("p-main-slug").value = (p.mainSlug && p.mainSlug !== autoMainSlug) ? p.mainSlug : "";
+        document.getElementById("p-slug-preview").textContent = `assets/mains/${p.mainSlug || autoMainSlug || "..."}.png`;
         document.getElementById("p-secondary").value = p.secondaries || "";
         document.getElementById("p-flag-url").value = p.flagUrl || "";
         document.getElementById("p-color").value = p.color || "#045694";
