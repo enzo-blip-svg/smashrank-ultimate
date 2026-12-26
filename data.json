@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T21:07:12.159Z",
+  "updatedAt": "2026-12-26T23:31:12.706Z",
   "players": [
     {
       "id": "p_my0c1mpw_z4dtt",
@@ -997,7 +997,7 @@
       "id": "p_my0qon4l_ndcvk",
       "name": "MOanA (4525)",
       "tag": "",
-      "country": "macedoine",
+      "country": "Macédoine du Nord",
       "continent": "Europe",
       "flagUrl": "",
       "main": "Ice Climbers",
@@ -1031,10 +1031,10 @@
       "tag": "TWPR",
       "country": "Taïwan",
       "continent": "Asie",
+      "flagUrl": "",
       "main": "Pyra & Mythra",
       "mainSlug": "pyra-mythra",
       "secondaries": "",
-      "flagUrl": "",
       "color": "#a7ceec",
       "initialRating": 500,
       "initialRd": 350,
@@ -1047,10 +1047,10 @@
       "tag": "LG",
       "country": "Sainte-Catherine",
       "continent": "Amérique",
+      "flagUrl": "",
       "main": "Kirby",
       "mainSlug": "kirby",
       "secondaries": "",
-      "flagUrl": "",
       "color": "#646c73",
       "initialRating": 500,
       "initialRd": 350,
@@ -1063,10 +1063,10 @@
       "tag": "VNS",
       "country": "Colombie",
       "continent": "Amérique",
+      "flagUrl": "",
       "main": "Lucina",
       "mainSlug": "lucina",
       "secondaries": "",
-      "flagUrl": "",
       "color": "#eab82e",
       "initialRating": 500,
       "initialRd": 350,
@@ -2048,7 +2048,7 @@
   ],
   "adjustments": [],
   "settings": {
-    "defaultRating": 500,
+    "defaultRating": 800,
     "defaultRd": 350,
     "defaultSigma": 0.06,
     "tau": 0.5,
@@ -2066,6 +2066,25 @@
       "Finale W/L": 1.55,
       "Grande Finale": 1.8,
       "Reset GF": 2
+    },
+    "lossMultipliers": {
+      "Poules": 0.9,
+      "Seizième de finale": 0.8,
+      "Huitième de finale W/L": 0.7,
+      "Quart de finale W/L": 0.6,
+      "Demi-finale W/L": 0.5,
+      "Finale W/L": 0.4,
+      "Losers Round 1": 0.7,
+      "Losers Round 2": 0.8,
+      "Losers Round 3": 0.9,
+      "Grande Finale": null,
+      "Reset GF": null
+    },
+    "placementBonus": {
+      "1": 50,
+      "2": 25,
+      "3": 10,
+      "4": 5
     }
   }
 }
