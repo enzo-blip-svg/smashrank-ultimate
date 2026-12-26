@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:22:13.549Z",
+  "updatedAt": "2026-12-26T15:52:54.506Z",
   "players": [
     {
       "id": "p_my0c1mpw_z4dtt",
@@ -1042,7 +1042,6 @@
       "date": "2026-12-20",
       "tier": "A",
       "location": "Japon",
-      "matches": [],
       "placements": [
         {
           "playerId": "p_my0c1mpw_z4dtt",
@@ -1059,6 +1058,56 @@
         {
           "playerId": "p_my0pjqup_p17oy",
           "place": "4"
+        }
+      ],
+      "matches": [
+        {
+          "id": "tm_my4jdv78_g3ybe",
+          "round": "Grande Finale",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "tm_my4jgo3b_r2ix9",
+          "round": "Finale W/L",
+          "playerA": "p_my0pjqup_p17oy",
+          "playerB": "p_my0q8j4g_h3roo",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4jhsl8_wpps7",
+          "round": "Demi-finale W/L",
+          "playerA": "p_my0pjqup_p17oy",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4jitbe_16evk",
+          "round": "Demi-finale W/L",
+          "playerA": "p_my0q8j4g_h3roo",
+          "playerB": "p_my0c1mpw_z4dtt",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4jn3pk_mo0nv",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "id": "tm_my4jotn6_htlz9",
+          "round": "Quart de finale W/L",
+          "playerA": "p_my0pjqup_p17oy",
+          "playerB": "p_my0orl01_v3h16",
+          "scoreA": 3,
+          "scoreB": 1
         }
       ]
     }
@@ -1085,6 +1134,7 @@
     "setDiffBonus": true,
     "roundWeights": {
       "Poules": 0.75,
+      "Seizième de finale": 0.85,
       "Losers Round 1": 0.9,
       "Losers Round 2": 1,
       "Losers Round 3": 1.15,
