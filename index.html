@@ -2078,7 +2078,7 @@
         <div class="formula-box">
           Chaque modification recalcule intégralement l'historique depuis zéro en <strong>ordre chronologique réel</strong> (date par date) :<br/>
           • <strong>Glicko-2 pur</strong> (algorithme complet de Mark Glickman, méthode d'Illinois pour <code>σ'</code>) : chaque joueur possède une note <code>r</code>, une incertitude <code>RD</code> et une volatilité <code>σ</code>. Le classement est basé uniquement sur cette note.<br/>
-          • <strong>Pondération des matchs</strong> : les sets de <strong>tournoi</strong> pèsent <code>100 % (w = 1.0)</code>. Les <strong>matchs 1v1 hors tournoi</strong> (Money Match, Showmatch, Session) pèsent par défaut <code id="formula-friendly-pct">50 % (w = 0.50)</code> et n'affectent ni les titres ni la meilleure place.<br/>
+          • <strong>Pondération des matchs</strong> : les sets de <strong>tournoi</strong> pèsent <code>100 % (w = 1.0)</code> (multiplié par le poids du tour). Les <strong>matchs 1v1 hors tournoi</strong> (Money Match, Showmatch, Session) pèsent par défaut <code id="formula-friendly-pct">50 % (w = 0.50)</code> et n'affectent ni les titres ni la meilleure place.<br/>
           • <strong>Démarrer sans les premiers tournois</strong> : vous pouvez commencer par le dernier tournoi grâce au <code>seeding initial (r₀ / RD)</code>, au <code>palmarès hérité</code> (titres / meilleure place avant archives) et aux <code>ajustements manuels datés (+/-)</code>.
         </div>
       </div>
@@ -2211,7 +2211,7 @@
       const THEME_KEY = "smashrank_ultimate_theme";
       const GLICKO_SCALE = 173.7178;
 
-const SSBU_CHARACTERS = [
+      const SSBU_CHARACTERS = [
         "Mario", "Donkey Kong", "Link", "Samus", "Dark Samus", "Yoshi", "Kirby", "Fox",
         "Pikachu", "Luigi", "Ness", "Captain Falcon", "Jigglypuff", "Peach", "Daisy",
         "Bowser", "Ice Climbers", "Sheik", "Zelda", "Dr. Mario", "Pichu", "Falco",
@@ -2229,7 +2229,7 @@ const SSBU_CHARACTERS = [
 
       const ROUNDS = [
         "Poules",
-        "Seizième de finale W/L",
+        "Seizième de finale",
         "Huitième de finale W/L",
         "Quart de finale W/L",
         "Demi-finale W/L",
@@ -2253,10 +2253,10 @@ const SSBU_CHARACTERS = [
         setDiffBonus: true,
         roundWeights: {
           "Poules": 0.75,
+          "Seizième de finale": 0.85,
           "Losers Round 1": 0.90,
           "Losers Round 2": 1.00,
           "Losers Round 3": 1.15,
-          "Seizième de finale W/L": 0.90,
           "Huitième de finale W/L": 1.00,
           "Quart de finale W/L": 1.15,
           "Demi-finale W/L": 1.35,
@@ -2288,13 +2288,15 @@ const SSBU_CHARACTERS = [
         { name: "Monaco", continent: "Europe", group: "Univers fictif", inline: true },
         { name: "Danemark", continent: "Amérique", group: "Univers fictif", wiki: "9/9c/Flag_of_Denmark.svg" },
         { name: "Islande", continent: "Amérique", group: "Univers fictif", wiki: "c/ce/Flag_of_Iceland.svg" },
-        // Europe
+        // Europe (indépendants)
         { name: "France", continent: "Europe", wiki: "c/c3/Flag_of_France.svg" },
         { name: "Espagne", continent: "Europe", wiki: "9/9a/Flag_of_Spain.svg" },
         { name: "Royaume-Uni", continent: "Europe", wiki: "a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg" },
         { name: "Allemagne", continent: "Europe", wiki: "b/ba/Flag_of_Germany.svg" },
         { name: "Italie", continent: "Europe", wiki: "0/03/Flag_of_Italy.svg" },
+        { name: "Portugal", continent: "Europe", wiki: "5/5c/Flag_of_Portugal.svg" },
         { name: "Belgique", continent: "Europe", wiki: "6/65/Flag_of_Belgium.svg" },
+        { name: "Suisse", continent: "Europe", wiki: "f/f3/Flag_of_Switzerland.svg" },
         { name: "Pays-Bas", continent: "Europe", wiki: "2/20/Flag_of_the_Netherlands.svg" },
         { name: "Suède", continent: "Europe", wiki: "4/4c/Flag_of_Sweden.svg" },
         { name: "Norvège", continent: "Europe", wiki: "d/d9/Flag_of_Norway.svg" },
@@ -2314,33 +2316,52 @@ const SSBU_CHARACTERS = [
         { name: "Slovaquie", continent: "Europe", wiki: "e/e6/Flag_of_Slovakia.svg" },
         { name: "Slovénie", continent: "Europe", wiki: "f/f0/Flag_of_Slovenia.svg" },
         { name: "Serbie", continent: "Europe", wiki: "f/ff/Flag_of_Serbia.svg" },
+        { name: "Bulgarie", continent: "Europe", wiki: "9/9a/Flag_of_Bulgaria.svg" },
         { name: "Lettonie", continent: "Europe", wiki: "8/84/Flag_of_Latvia.svg" },
         { name: "Lituanie", continent: "Europe", wiki: "1/11/Flag_of_Lithuania.svg" },
-        { name: "Macédoine", continent: "Europe", wiki: "7/79/Flag_of_North_Macedonia.svg" },
+        { name: "Estonie", continent: "Europe", wiki: "8/8f/Flag_of_Estonia.svg" },
+        { name: "Andorre", continent: "Europe", wiki: "1/19/Flag_of_Andorra.svg" },
+        { name: "Saint-Marin", continent: "Europe", wiki: "b/b1/Flag_of_San_Marino.svg" },
+        { name: "Liechtenstein", continent: "Europe", wiki: "4/47/Flag_of_Liechtenstein.svg" },
+        { name: "Chypre", continent: "Europe", wiki: "d/d4/Flag_of_Cyprus.svg" },
+        { name: "Malte", continent: "Europe", wiki: "7/73/Flag_of_Malta.svg" },
+        { name: "Macédoine du Nord", continent: "Europe", wiki: "7/79/Flag_of_North_Macedonia.svg" },
         { name: "Monténégro", continent: "Europe", wiki: "6/64/Flag_of_Montenegro.svg" },
-        // Amérique / Océanie 
+        // Amérique
         { name: "États-Unis", continent: "Amérique", wiki: "a/a4/Flag_of_the_United_States.svg" },
         { name: "Canada", continent: "Amérique", wiki: "d/d9/Flag_of_Canada_%28Pantone%29.svg" },
         { name: "Mexique", continent: "Amérique", wiki: "f/fc/Flag_of_Mexico.svg" },
-        { name: "Australie", continent: "Océanie", wiki: "8/88/Flag_of_Australia_%28converted%29.svg" },
-        // Asie / Afrique
+        { name: "Brésil", continent: "Amérique", wiki: "0/05/Flag_of_Brazil.svg" },
+        { name: "Argentine", continent: "Amérique", wiki: "1/1a/Flag_of_Argentina.svg" },
+        { name: "Chili", continent: "Amérique", wiki: "7/78/Flag_of_Chile.svg" },
+        { name: "Colombie", continent: "Amérique", wiki: "2/21/Flag_of_Colombia.svg" },
+        { name: "Pérou", continent: "Amérique", wiki: "c/cf/Flag_of_Peru.svg" },
+        // Asie / Océanie / Afrique
         { name: "Japon", continent: "Asie", wiki: "9/9e/Flag_of_Japan.svg" },
         { name: "Corée du Sud", continent: "Asie", wiki: "0/09/Flag_of_South_Korea.svg" },
         { name: "Chine", continent: "Asie", wiki: "f/fa/Flag_of_the_People%27s_Republic_of_China.svg" },
-        { name: "Taiwan", continent: "Asie", wiki: "7/72/Flag_of_the_Republic_of_China.svg" },
-        { name: "Malaysie", continent: "Asie", wiki: "6/66/Flag_of_Malaysia.svg" },
-        { name: "Émirats Arabes Unis", continent: "Asie", wiki: "c/cb/Flag_of_the_United_Arab_Emirates.svg" },
-        { name: "Arabie Saoudite", continent: "Asie", wiki: "0/0d/Flag_of_Saudi_Arabia.svg" },
+        { name: "Iran", continent: "Asie", wiki: "c/ca/Flag_of_Iran.svg" },
+        { name: "Malaisie", continent: "Asie", wiki: "6/66/Flag_of_Malaysia.svg" },
+        { name: "Taïwan", continent: "Asie", wiki: "7/72/Flag_of_the_Republic_of_China.svg" },
+        { name: "Australie", continent: "Océanie", wiki: "8/88/Flag_of_Australia_%28converted%29.svg" },
         { name: "Maroc", continent: "Afrique", wiki: "2/2c/Flag_of_Morocco.svg" },
         { name: "Algérie", continent: "Afrique", wiki: "7/77/Flag_of_Algeria.svg" },
         { name: "Tunisie", continent: "Afrique", wiki: "c/ce/Flag_of_Tunisia.svg" },
         { name: "Égypte", continent: "Afrique", wiki: "f/fe/Flag_of_Egypt.svg" },
-        { name: "Sénégal", continent: "Afrique", wiki: "f/fd/Flag_of_Senegal.svg" }
-        { name: "Nigeria", continent: "Afrique", wiki: "7/79/Flag_of_Nigeria.svg" }
+        { name: "Sénégal", continent: "Afrique", wiki: "f/fd/Flag_of_Senegal.svg" },
+        { name: "Nigeria", continent: "Afrique", wiki: "7/79/Flag_of_Nigeria.svg" },
         { name: "Afrique du Sud", continent: "Afrique", wiki: "a/af/Flag_of_South_Africa.svg" }
       ];
 
       const COUNTRY_MAP = new Map(COUNTRY_CATALOG.map((c) => [c.name, c]));
+
+      function normalizeCountryKey(name) {
+        return String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+      }
+      const COUNTRY_NORMALIZED_MAP = new Map(COUNTRY_CATALOG.map((c) => [normalizeCountryKey(c.name), c]));
+      function findCountryEntry(name) {
+        return COUNTRY_MAP.get(name) || COUNTRY_NORMALIZED_MAP.get(normalizeCountryKey(name)) || null;
+      }
 
       function slugifyMain(name) {
         return String(name || "")
@@ -2376,12 +2397,6 @@ const SSBU_CHARACTERS = [
         }[m]));
       }
 
-      function getPlayersSortedByName() {
-        return [...state.players].sort((a, b) =>
-          (a.name || "").localeCompare(b.name || "", "fr", { sensitivity: "base", numeric: true })
-        );
-      }
-
       function renderFlagHtml(player, width = 28, height = 19) {
         const country = player?.country || "";
         const code = escapeHtml(countryCodeFallback(country));
@@ -2395,7 +2410,7 @@ const SSBU_CHARACTERS = [
         if (INLINE_FLAGS[country]) {
           return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}">${INLINE_FLAGS[country]}</span>`;
         }
-        const entry = COUNTRY_MAP.get(country);
+        const entry = findCountryEntry(country);
         if (entry?.wiki) {
           return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}">
             <img src="${WIKI_PREFIX}${entry.wiki}" alt="${escapeHtml(country)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
@@ -2404,6 +2419,7 @@ const SSBU_CHARACTERS = [
         }
         return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}"><span class="flag-fallback">${code}</span></span>`;
       }
+
       function renderMainIconHtml(player, size = 24, extraClass = "") {
         const mainName = player?.main || "?";
         const slug = (player?.mainSlug || slugifyMain(mainName)).trim();
@@ -2435,6 +2451,12 @@ const SSBU_CHARACTERS = [
 
       function uid(prefix = "id") {
         return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function getSortedPlayers() {
+        return [...state.players].sort((a, b) =>
+          String(a.name || "").localeCompare(String(b.name || ""), "fr", { sensitivity: "base", numeric: true })
+        );
       }
 
       // ============================================================
@@ -2567,7 +2589,7 @@ const SSBU_CHARACTERS = [
             name: String(p.name || "Joueur").trim(),
             tag: String(p.tag ?? p.team ?? "").trim(),
             country,
-            continent: String(p.continent || COUNTRY_MAP.get(country)?.continent || "Europe").trim(),
+            continent: String(p.continent || findCountryEntry(country)?.continent || "Europe").trim(),
             flagUrl: String(p.flagUrl || "").trim(),
             main: mainName,
             mainSlug: String(p.mainSlug || slugifyMain(mainName)).trim(),
@@ -3070,7 +3092,7 @@ const SSBU_CHARACTERS = [
             const tB = b.tourneyTitles + b.legacyWins;
             if (tB !== tA) return tB - tA;
             if (b.wins !== a.wins) return b.wins - a.wins;
-            return a.player.name.localeCompare(b.player.name);
+            return a.player.name.localeCompare(b.player.name, "fr", { sensitivity: "base", numeric: true });
           })
           .map((s) => s.player.id);
 
@@ -3363,7 +3385,7 @@ const SSBU_CHARACTERS = [
           if (Math.abs(b.r - a.r) > 1e-6) return b.r - a.r;
           if (b.totalTitles !== a.totalTitles) return b.totalTitles - a.totalTitles;
           if (b.wins !== a.wins) return b.wins - a.wins;
-          return a.player.name.localeCompare(b.player.name);
+          return a.player.name.localeCompare(b.player.name, "fr", { sensitivity: "base", numeric: true });
         });
 
         rows.forEach((row, i) => {
@@ -3526,12 +3548,12 @@ const SSBU_CHARACTERS = [
           if (ia !== -1 && ib !== -1) return ia - ib;
           if (ia !== -1) return -1;
           if (ib !== -1) return 1;
-          return a.localeCompare(b);
+          return a.localeCompare(b, "fr");
         });
 
         const qualifiedCountries = Array.from(countryCounts.entries())
           .filter(([, count]) => count >= 3)
-          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"));
 
         // Réinitialise automatiquement le filtre si le continent disparaît ou si le pays passe sous 3 joueurs
         if (currentFilter.type === "CONTINENT" && !contCounts.has(currentFilter.value)) {
@@ -3601,8 +3623,8 @@ const SSBU_CHARACTERS = [
           switch (sortState.key) {
             case "name":
               return sortState.dir === "asc"
-                ? a.player.name.localeCompare(b.player.name)
-                : b.player.name.localeCompare(a.player.name);
+                ? a.player.name.localeCompare(b.player.name, "fr", { sensitivity: "base", numeric: true })
+                : b.player.name.localeCompare(a.player.name, "fr", { sensitivity: "base", numeric: true });
             case "bestPlace":
               va = a.bestPlace === null ? 999 : a.bestPlace;
               vb = b.bestPlace === null ? 999 : b.bestPlace;
@@ -3741,7 +3763,7 @@ const SSBU_CHARACTERS = [
         const t = state.tournaments.find((x) => x.id === selectedTourneyId);
         if (!t) return;
 
-        const playerOptions = getPlayersSortedByName().map((p) =>
+        const playerOptions = getSortedPlayers().map((p) =>
           `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.main)})</option>`
         ).join("");
 
@@ -4041,7 +4063,7 @@ const SSBU_CHARACTERS = [
       function renderSinglesSubTab() {
         const el = document.getElementById("evsub-singles");
         const pct = Math.round(state.settings.friendlyWeight * 100);
-        const pOpts = getPlayersSortedByName().map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+        const pOpts = getSortedPlayers().map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
         const sorted = [...state.singlesMatches].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
         const rowsHtml = sorted.map((m) => {
@@ -4143,7 +4165,7 @@ const SSBU_CHARACTERS = [
       // SOUS-VUE AJUSTEMENTS MANUELS (+/-)
       // ============================================================
       function openAdjustmentModal(preselectedPid = null) {
-        const pOpts = getPlayersSortedByName().map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === preselectedPid ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("");
+        const pOpts = getSortedPlayers().map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === preselectedPid ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("");
         openFormModal(
           "Nouvel ajustement manuel (+/-)",
           `
@@ -4180,7 +4202,7 @@ const SSBU_CHARACTERS = [
 
       function renderAdjustmentsSubTab() {
         const el = document.getElementById("evsub-adjustments");
-        const pOpts = getPlayersSortedByName().map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+        const pOpts = getSortedPlayers().map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
         const sorted = [...state.adjustments].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
         const rowsHtml = sorted.map((a) => {
@@ -4258,11 +4280,16 @@ const SSBU_CHARACTERS = [
       // ============================================================
       function populateCountrySelect() {
         const sel = document.getElementById("p-country");
+        const sortByFr = (a, b) => a.name.localeCompare(b.name, "fr", { sensitivity: "base" });
+        const fictitious = COUNTRY_CATALOG.filter((c) => c.group);
+        const europe = COUNTRY_CATALOG.filter((c) => !c.group && c.continent === "Europe").sort(sortByFr);
+        const america = COUNTRY_CATALOG.filter((c) => !c.group && c.continent === "Amérique").sort(sortByFr);
+        const others = COUNTRY_CATALOG.filter((c) => !c.group && !["Europe", "Amérique"].includes(c.continent)).sort(sortByFr);
         sel.innerHTML = [
-          `<optgroup label="Univers fictif &amp; révisé">` + COUNTRY_CATALOG.filter((c) => c.group).map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${c.continent})</option>`).join("") + `</optgroup>`,
-          `<optgroup label="Europe">` + COUNTRY_CATALOG.filter((c) => !c.group && c.continent === "Europe").map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("") + `</optgroup>`,
-          `<optgroup label="Amérique">` + COUNTRY_CATALOG.filter((c) => !c.group && c.continent === "Amérique").map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("") + `</optgroup>`,
-          `<optgroup label="Asie / Océanie / Afrique">` + COUNTRY_CATALOG.filter((c) => !c.group && !["Europe", "Amérique"].includes(c.continent)).map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("") + `</optgroup>`,
+          `<optgroup label="Univers fictif &amp; révisé">` + fictitious.map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${c.continent})</option>`).join("") + `</optgroup>`,
+          `<optgroup label="Europe">` + europe.map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("") + `</optgroup>`,
+          `<optgroup label="Amérique">` + america.map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("") + `</optgroup>`,
+          `<optgroup label="Asie / Océanie / Afrique">` + others.map((c) => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join("") + `</optgroup>`,
           `<option value="__OTHER__">Autre pays (saisie libre)…</option>`
         ].join("");
       }
@@ -4370,8 +4397,9 @@ const SSBU_CHARACTERS = [
         const cSel = document.getElementById("p-country");
         const customWrap = document.getElementById("p-custom-country-wrap");
         const customInp = document.getElementById("p-custom-country");
-        if (COUNTRY_MAP.has(p.country)) {
-          cSel.value = p.country;
+        const matchedCountry = findCountryEntry(p.country);
+        if (matchedCountry) {
+          cSel.value = matchedCountry.name;
           customWrap.style.display = "none";
           customInp.value = "";
         } else {
@@ -4566,13 +4594,16 @@ const SSBU_CHARACTERS = [
           loadPlayerIntoForm(p.id);
         };
 
-        // Tooltip interactif sur la courbe SVG
+        // Infobulle interactive sur la courbe SVG d'évolution Glicko-2
         const wrap = document.getElementById("svg-chart-wrap");
         const tip = document.getElementById("mpd-chart-tooltip");
-        wrap.querySelectorAll(".chart-dot").forEach((dot) => {
-          dot.addEventListener("mouseenter", () => {
-            tip.innerHTML = `<strong>${escapeHtml(dot.dataset.label)}</strong><br/><span style="color:var(--tooltip-accent);">${escapeHtml(dot.dataset.meta)}</span>`;
+        wrap?.querySelectorAll(".chart-dot").forEach((dot) => {
+          dot.addEventListener("mouseenter", (e) => {
+            tip.innerHTML = `<strong style="color:var(--tooltip-accent);">${escapeHtml(dot.dataset.label)}</strong><br/>${escapeHtml(dot.dataset.meta)}`;
             tip.style.opacity = "1";
+            const rect = wrap.getBoundingClientRect();
+            tip.style.left = `${Math.min(rect.width - 190, Math.max(10, e.clientX - rect.left + 12))}px`;
+            tip.style.top = `${Math.max(10, e.clientY - rect.top - 48)}px`;
           });
           dot.addEventListener("mousemove", (e) => {
             const rect = wrap.getBoundingClientRect();
@@ -4626,7 +4657,7 @@ const SSBU_CHARACTERS = [
           });
         }
 
-        // Garde les champs de seeding par défaut alignés avec la config lorsqu'on n'édite pas un joueur
+        // Garde les champs de seeding par défaut alignés avec la config lorsqu'aucun joueur n'est en cours d'édition
         if (!document.getElementById("p-id").value) {
           document.getElementById("p-r0").value = s.defaultRating;
           document.getElementById("p-rd0").value = s.defaultRd;
@@ -4634,244 +4665,48 @@ const SSBU_CHARACTERS = [
       }
 
       // ============================================================
-      // INITIALISATION DES ÉVÉNEMENTS
+      // IMPORT JSON & ACTIONS DE RÉINITIALISATION
       // ============================================================
-      function initEvents() {
-        // Thème clair (Navy) / sombre
-        let savedTheme = "light";
-        try {
-          if (localStorage.getItem(THEME_KEY) === "dark") savedTheme = "dark";
-        } catch {}
-        applyTheme(savedTheme);
-        document.getElementById("theme-toggle").addEventListener("change", (e) => {
-          applyTheme(e.target.checked ? "dark" : "light");
-        });
 
-        // Primary nav tabs
-        document.querySelectorAll(".nav-tab").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
-            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-            tab.classList.add("active");
-            document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
-          });
-        });
-
-        // Events sub-tabs (Tournois / Matchs 1v1 / Ajustements)
-        document.getElementById("events-sub-tabs").querySelectorAll(".sub-tab").forEach((st) => {
-          st.addEventListener("click", () => {
-            eventsSubTab = st.dataset.evsub;
-            document.getElementById("events-sub-tabs").querySelectorAll(".sub-tab").forEach((x) => x.classList.remove("active"));
-            st.classList.add("active");
-            ["tournaments", "singles", "adjustments"].forEach((id) => {
-              document.getElementById(`evsub-${id}`).style.display = id === eventsSubTab ? "block" : "none";
-            });
-          });
-        });
-
-        // Ranking search, reset, sort
-        document.getElementById("filter-search").addEventListener("input", () => {
-          renderRankingTable();
-          updateResetFilterBtn();
-        });
-        document.getElementById("btn-reset-ranking-filters").addEventListener("click", () => {
-          rankingFilter = { type: "GLOBAL", value: "GLOBAL" };
-          document.getElementById("filter-search").value = "";
-          renderAll();
-        });
-        document.getElementById("filter-sort").addEventListener("change", (e) => {
-          const k = e.target.value;
-          sortState = { key: k, dir: (k === "name" || k === "bestPlace") ? "asc" : "desc" };
-          renderRankingTable();
-        });
-        document.querySelectorAll("#ranking-table thead th.sortable").forEach((th) => {
-          th.addEventListener("click", () => {
-            const key = th.dataset.sort;
-            if (sortState.key === key) {
-              sortState.dir = sortState.dir === "desc" ? "asc" : "desc";
-            } else {
-              sortState = { key, dir: (key === "name" || key === "bestPlace") ? "asc" : "desc" };
+      /**
+       * Lit et valide un fichier JSON importé depuis le disque de l'utilisateur.
+       */
+      function handleImportFile(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || !Array.isArray(parsed.players)) {
+              throw new Error("Format JSON invalide (tableau 'players' manquant).");
             }
-            document.getElementById("filter-sort").value = key;
-            renderRankingTable();
-          });
-        });
-
-        // Tournament creation
-        document.getElementById("t-date").value = new Date().toISOString().slice(0, 10);
-        document.getElementById("form-tourney").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const name = document.getElementById("t-name").value.trim();
-          const date = document.getElementById("t-date").value;
-          const tier = document.getElementById("t-tier").value;
-          const location = document.getElementById("t-location").value.trim();
-          if (!name || !date) return showToast("Nom et date obligatoires.", "error");
-          const nt = { id: uid("t"), name, date, tier, location, matches: [], placements: [] };
-          state.tournaments.push(nt);
-          selectedTourneyId = nt.id;
-          tourneySubView = "matches";
-          e.target.reset();
-          document.getElementById("t-date").value = new Date().toISOString().slice(0, 10);
-          document.getElementById("t-tier").value = "A";
-          saveLocal(true);
-          renderAll();
-          showToast(`Tournoi « ${name} » créé.`, "success");
-        });
-
-        // Player form interactions
-        populateCountrySelect();
-        document.getElementById("ssbu-characters").innerHTML = SSBU_CHARACTERS
-          .map((c) => `<option value="${escapeHtml(c)}"></option>`).join("");
-
-        const cSel = document.getElementById("p-country");
-        const contSel = document.getElementById("p-continent");
-        const customWrap = document.getElementById("p-custom-country-wrap");
-        const customInp = document.getElementById("p-custom-country");
-
-        cSel.addEventListener("change", () => {
-          if (cSel.value === "__OTHER__") {
-            customWrap.style.display = "flex";
-            customInp.focus();
-          } else {
-            customWrap.style.display = "none";
-            customInp.value = "";
-            const entry = COUNTRY_MAP.get(cSel.value);
-            if (entry) contSel.value = entry.continent;
+            state = normalizeData({ ...parsed, isDirtyLocal: true });
+            dataSourceLabel = "Import JSON";
+            selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
+            saveLocal(true);
+            renderAll();
+            showToast(`Import réussi : ${state.players.length} joueurs, ${state.tournaments.length} tournois.`, "success");
+          } catch (err) {
+            showToast(`Échec de l'import JSON : ${err.message}`, "error");
+          } finally {
+            event.target.value = "";
           }
-        });
-
-        const mainInp = document.getElementById("p-main");
-        const slugInp = document.getElementById("p-main-slug");
-        const slugPrev = document.getElementById("p-slug-preview");
-        mainInp.addEventListener("input", () => {
-          if (!document.getElementById("p-id").value) {
-            slugInp.value = slugifyMain(mainInp.value);
-          }
-          slugPrev.textContent = `assets/mains/${slugInp.value || slugifyMain(mainInp.value) || "..."}.png`;
-        });
-        slugInp.addEventListener("input", () => {
-          slugPrev.textContent = `assets/mains/${slugInp.value || "..."}.png`;
-        });
-
-        document.getElementById("btn-toggle-player-adv").addEventListener("click", () => {
-          document.getElementById("player-adv-panel").classList.toggle("open");
-        });
-
-        document.getElementById("form-player").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const id = document.getElementById("p-id").value;
-          const name = document.getElementById("p-name").value.trim();
-          const main = document.getElementById("p-main").value.trim();
-          const country = cSel.value === "__OTHER__" ? customInp.value.trim() : cSel.value;
-
-          if (!name || !main) return showToast("Le pseudo et le main sont obligatoires.", "error");
-          if (!country) return showToast("Veuillez saisir le nom du nouveau pays.", "error");
-
-          const payload = {
-            id: id || uid("p"),
-            name,
-            tag: document.getElementById("p-tag").value.trim(),
-            country,
-            continent: contSel.value,
-            flagUrl: document.getElementById("p-flag-url").value.trim(),
-            main,
-            mainSlug: slugInp.value.trim() || slugifyMain(main),
-            secondaries: document.getElementById("p-secondary").value.trim(),
-            color: document.getElementById("p-color").value || "#045694",
-            initialRating: Number(document.getElementById("p-r0").value) || state.settings.defaultRating,
-            initialRd: Math.min(350, Math.max(30, Number(document.getElementById("p-rd0").value) || state.settings.defaultRd)),
-            legacyWins: Math.max(0, parseInt(document.getElementById("p-legacy-wins").value, 10) || 0),
-            legacyBestPlace: document.getElementById("p-legacy-best").value
-              ? Math.max(1, parseInt(document.getElementById("p-legacy-best").value, 10))
-              : null
-          };
-
-          if (id) {
-            const p = state.players.find((x) => x.id === id);
-            if (p) Object.assign(p, payload);
-            showToast(`Joueur ${name} mis à jour.`, "success");
-          } else {
-            state.players.push(payload);
-            showToast(`Joueur ${name} ajouté.`, "success");
-          }
-          resetPlayerForm();
-          saveLocal(true);
-          renderAll();
-        });
-
-        document.getElementById("btn-cancel-player-edit").addEventListener("click", resetPlayerForm);
-        document.getElementById("players-search").addEventListener("input", renderPlayersGrid);
-
-        // Settings live update
-        const updateSetting = (key, val) => { state.settings[key] = val; saveLocal(true); renderAll(); };
-        document.getElementById("cfg-default-r").onchange = (e) => updateSetting("defaultRating", Number(e.target.value) || 1500);
-        document.getElementById("cfg-default-rd").onchange = (e) => updateSetting("defaultRd", Math.min(350, Math.max(30, Number(e.target.value) || 350)));
-        document.getElementById("cfg-default-sigma").onchange = (e) => updateSetting("defaultSigma", Math.max(0.01, Number(e.target.value) || 0.06));
-        document.getElementById("cfg-tau").onchange = (e) => updateSetting("tau", Math.max(0.1, Number(e.target.value) || 0.5));
-        document.getElementById("cfg-set-diff").onchange = (e) => updateSetting("setDiffBonus", e.target.checked);
-
-        document.getElementById("cfg-friendly-range").oninput = (e) => {
-          const v = Number(e.target.value);
-          document.getElementById("cfg-friendly-input").value = v;
-          document.getElementById("cfg-friendly-pct-label").textContent = `${Math.round(v * 100)} %`;
         };
-        document.getElementById("cfg-friendly-range").onchange = (e) => updateSetting("friendlyWeight", Number(e.target.value));
-        document.getElementById("cfg-friendly-input").onchange = (e) => updateSetting("friendlyWeight", Math.min(1.5, Math.max(0.1, Number(e.target.value) || 0.5)));
+        reader.onerror = () => {
+          showToast("Impossible de lire le fichier sélectionné.", "error");
+          event.target.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      }
 
-        document.getElementById("btn-reset-config").addEventListener("click", () => {
-          state.settings = { ...DEFAULT_SETTINGS, roundWeights: { ...DEFAULT_SETTINGS.roundWeights } };
-          saveLocal(true);
-          renderAll();
-          showToast("Paramètres Glicko-2 rétablis par défaut.", "info");
-        });
-
-        // Export / Import / Dropdown Data actions
-        document.getElementById("btn-export-json").addEventListener("click", exportDataJson);
-        document.getElementById("btn-cfg-export").addEventListener("click", exportDataJson);
-
-        const fileInput = document.getElementById("file-import-input");
-        document.getElementById("btn-import-json").addEventListener("click", () => fileInput.click());
-        document.getElementById("btn-cfg-import").addEventListener("click", () => fileInput.click());
-        fileInput.addEventListener("change", (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const parsed = JSON.parse(String(reader.result));
-              if (!parsed || !Array.isArray(parsed.players)) {
-                throw new Error("Structure JSON invalide (champ players manquant).");
-              }
-              state = normalizeData(parsed);
-              selectedTourneyId = state.tournaments[state.tournaments.length - 1]?.id || null;
-              saveLocal(true);
-              renderAll();
-              showToast(`Import réussi : ${state.players.length} joueurs, ${state.tournaments.length} tournois.`, "success");
-            } catch (err) {
-              showToast(`Erreur d'import : ${err.message}`, "error");
-            } finally {
-              fileInput.value = "";
-            }
-          };
-          reader.readAsText(file);
-        });
-
-        const menu = document.getElementById("data-dropdown-menu");
-        document.getElementById("btn-data-menu").addEventListener("click", (e) => {
-          e.stopPropagation();
-          menu.classList.toggle("open");
-        });
-        document.addEventListener("click", () => menu.classList.remove("open"));
-
-        const confirmReloadRemote = () => askConfirm(
-          "Recharger ./data.json ?",
-          "Cela écrasera votre brouillon local avec le fichier data.json hébergé à côté du site.",
-          forceReloadRemoteData,
-          "Recharger"
-        );
-        const confirmLoadDemo = () => askConfirm(
+      /**
+       * Demande confirmation avant de recharger le jeu de démonstration intégré.
+       */
+      function confirmLoadDemo() {
+        askConfirm(
           "Recharger les données démo ?",
-          "Cela remplacera les données actuelles par le jeu de démonstration (12 joueurs, 2 tournois, 5 matchs 1v1, 2 ajustements).",
+          "Les joueurs, tournois, matchs 1v1 et ajustements actuels seront remplacés par le jeu d'exemple intégré.",
           () => {
             state = createDemoData();
             dataSourceLabel = "Exemples intégrés";
@@ -4882,9 +4717,15 @@ const SSBU_CHARACTERS = [
           },
           "Recharger"
         );
-        const confirmClearAll = () => askConfirm(
+      }
+
+      /**
+       * Demande confirmation avant de vider l'intégralité de la base locale.
+       */
+      function confirmClearAll() {
+        askConfirm(
           "Vider toute la base ?",
-          "Tous les joueurs, tournois, matchs 1v1 et ajustements seront définitivement supprimés.",
+          "Tous les joueurs, tournois, matchs 1v1 et ajustements seront supprimés de ce navigateur (les paramètres Glicko-2 sont conservés).",
           () => {
             state = {
               updatedAt: new Date().toISOString(),
@@ -4893,55 +4734,332 @@ const SSBU_CHARACTERS = [
               tournaments: [],
               singlesMatches: [],
               adjustments: [],
-              settings: { ...DEFAULT_SETTINGS, roundWeights: { ...DEFAULT_SETTINGS.roundWeights } }
+              settings: state.settings
             };
             selectedTourneyId = null;
             saveLocal(true);
             renderAll();
-            showToast("Base vidée.", "info");
+            showToast("Base vidée. Vous pouvez ajouter vos propres joueurs.", "info");
           },
-          "Tout effacer"
+          "Tout vider"
         );
+      }
 
-        document.getElementById("btn-reload-remote").addEventListener("click", confirmReloadRemote);
-        document.getElementById("btn-cfg-reload-remote").addEventListener("click", confirmReloadRemote);
-        document.getElementById("btn-load-demo").addEventListener("click", confirmLoadDemo);
+      // ============================================================
+      // INITIALISATION & ÉCOUTEURS D'ÉVÉNEMENTS
+      // ============================================================
+
+      /**
+       * Branche l'ensemble des interactions UI et déclenche le chargement des données.
+       */
+      function init() {
+        // Synchronisation initiale du switch Clair / Sombre
+        const currentTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(currentTheme);
+        document.getElementById("theme-toggle").addEventListener("change", (e) => {
+          applyTheme(e.target.checked ? "dark" : "light");
+        });
+
+        // Alimentation de la liste déroulante des pays et de l'auto-complétion SSBU
+        populateCountrySelect();
+        const datalist = document.getElementById("ssbu-characters");
+        if (datalist) {
+          datalist.innerHTML = SSBU_CHARACTERS.map((c) => `<option value="${escapeHtml(c)}"></option>`).join("");
+        }
+
+        // Date par défaut du formulaire de création de tournoi
+        const tDateInput = document.getElementById("t-date");
+        if (tDateInput && !tDateInput.value) {
+          tDateInput.value = new Date().toISOString().slice(0, 10);
+        }
+
+        // Actions globales d'import / export et menu Données
+        document.getElementById("btn-export-json").addEventListener("click", exportDataJson);
+        document.getElementById("btn-import-json").addEventListener("click", () => {
+          document.getElementById("file-import-input").click();
+        });
+        document.getElementById("file-import-input").addEventListener("change", handleImportFile);
+
+        const dataMenuBtn = document.getElementById("btn-data-menu");
+        const dataMenu = document.getElementById("data-dropdown-menu");
+        dataMenuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dataMenu.classList.toggle("open");
+        });
+        document.addEventListener("click", (e) => {
+          if (!dataMenu.contains(e.target) && e.target !== dataMenuBtn) {
+            dataMenu.classList.remove("open");
+          }
+        });
+        document.getElementById("btn-reload-remote").addEventListener("click", () => {
+          dataMenu.classList.remove("open");
+          forceReloadRemoteData();
+        });
+        document.getElementById("btn-load-demo").addEventListener("click", () => {
+          dataMenu.classList.remove("open");
+          confirmLoadDemo();
+        });
+        document.getElementById("btn-clear-all").addEventListener("click", () => {
+          dataMenu.classList.remove("open");
+          confirmClearAll();
+        });
+
+        // Navigation par onglets principaux
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+            tab.classList.add("active");
+            document.getElementById(`tab-${tab.dataset.tab}`)?.classList.add("active");
+          });
+        });
+
+        // Filtres et tri de l'onglet Classement
+        document.getElementById("filter-search").addEventListener("input", () => {
+          renderRankingTable();
+          updateResetFilterBtn();
+        });
+        document.getElementById("filter-sort").addEventListener("change", (e) => {
+          const key = e.target.value;
+          sortState = { key, dir: (key === "name" || key === "bestPlace") ? "asc" : "desc" };
+          renderRankingTable();
+        });
+        document.getElementById("btn-reset-ranking-filters").addEventListener("click", () => {
+          document.getElementById("filter-search").value = "";
+          onRankingFilterSelect({ type: "GLOBAL", value: "GLOBAL" });
+        });
+        document.querySelectorAll("#ranking-table thead th.sortable").forEach((th) => {
+          th.addEventListener("click", () => {
+            const key = th.dataset.sort;
+            if (sortState.key === key) {
+              sortState.dir = sortState.dir === "desc" ? "asc" : "desc";
+            } else {
+              sortState = { key, dir: (key === "name" || key === "bestPlace") ? "asc" : "desc" };
+            }
+            const sortSelect = document.getElementById("filter-sort");
+            if (sortSelect) sortSelect.value = sortState.key;
+            renderRankingTable();
+          });
+        });
+
+        // Sous-onglets Tournois / Matchs 1v1 / Ajustements
+        document.querySelectorAll("#events-sub-tabs .sub-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            eventsSubTab = btn.dataset.evsub;
+            document.querySelectorAll("#events-sub-tabs .sub-tab").forEach((b) => b.classList.toggle("active", b === btn));
+            document.getElementById("evsub-tournaments").style.display = eventsSubTab === "tournaments" ? "block" : "none";
+            document.getElementById("evsub-singles").style.display = eventsSubTab === "singles" ? "block" : "none";
+            document.getElementById("evsub-adjustments").style.display = eventsSubTab === "adjustments" ? "block" : "none";
+          });
+        });
+
+        // Formulaire de création d'un tournoi
+        document.getElementById("form-tourney").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("t-name").value.trim();
+          const date = document.getElementById("t-date").value;
+          const tier = document.getElementById("t-tier").value;
+          const location = document.getElementById("t-location").value.trim();
+          if (!name || !date) return showToast("Nom et date obligatoires.", "error");
+
+          const newTourney = { id: uid("t"), name, date, tier, location, placements: [], matches: [] };
+          state.tournaments.push(newTourney);
+          selectedTourneyId = newTourney.id;
+          tourneySubView = "matches";
+          e.target.reset();
+          document.getElementById("t-date").value = new Date().toISOString().slice(0, 10);
+          saveLocal(true);
+          renderAll();
+          showToast(`Tournoi « ${name} » créé.`, "success");
+        });
+
+        // Formulaire Joueur (création / édition) et options avancées
+        const cSel = document.getElementById("p-country");
+        const customWrap = document.getElementById("p-custom-country-wrap");
+        const customInp = document.getElementById("p-custom-country");
+        const contSel = document.getElementById("p-continent");
+
+        cSel.addEventListener("change", () => {
+          if (cSel.value === "__OTHER__") {
+            customWrap.style.display = "flex";
+            customInp.focus();
+          } else {
+            customWrap.style.display = "none";
+            customInp.value = "";
+            const entry = findCountryEntry(cSel.value);
+            if (entry) contSel.value = entry.continent;
+          }
+        });
+
+        const updateSlugPreview = () => {
+          const customSlug = document.getElementById("p-main-slug").value.trim();
+          const mainName = document.getElementById("p-main").value.trim();
+          const preview = customSlug || slugifyMain(mainName) || "...";
+          document.getElementById("p-slug-preview").textContent = `assets/mains/${preview}.png`;
+        };
+        document.getElementById("p-main").addEventListener("input", updateSlugPreview);
+        document.getElementById("p-main-slug").addEventListener("input", updateSlugPreview);
+
+        document.getElementById("btn-toggle-player-adv").addEventListener("click", () => {
+          document.getElementById("player-adv-panel").classList.toggle("open");
+        });
+        document.getElementById("btn-cancel-player-edit").addEventListener("click", resetPlayerForm);
+
+        document.getElementById("form-player").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const pid = document.getElementById("p-id").value.trim();
+          const name = document.getElementById("p-name").value.trim();
+          const mainName = document.getElementById("p-main").value.trim();
+          const country = cSel.value === "__OTHER__" ? customInp.value.trim() : cSel.value;
+
+          if (!name || !mainName) return showToast("Le pseudo et le main sont obligatoires.", "error");
+          if (!country) return showToast("Veuillez renseigner un nom de pays.", "error");
+
+          const lbRaw = document.getElementById("p-legacy-best").value.trim();
+          const payload = {
+            name,
+            tag: document.getElementById("p-tag").value.trim(),
+            country,
+            continent: contSel.value,
+            main: mainName,
+            mainSlug: document.getElementById("p-main-slug").value.trim() || slugifyMain(mainName),
+            secondaries: document.getElementById("p-secondary").value.trim(),
+            flagUrl: document.getElementById("p-flag-url").value.trim(),
+            color: document.getElementById("p-color").value || deterministicColor(mainName),
+            initialRating: toFiniteOr(document.getElementById("p-r0").value, state.settings.defaultRating),
+            initialRd: Math.min(350, Math.max(30, toFiniteOr(document.getElementById("p-rd0").value, state.settings.defaultRd))),
+            legacyWins: Math.max(0, parseInt(document.getElementById("p-legacy-wins").value, 10) || 0),
+            legacyBestPlace: lbRaw !== "" && Number(lbRaw) >= 1 ? parseInt(lbRaw, 10) : null
+          };
+
+          if (pid) {
+            const idx = state.players.findIndex((x) => x.id === pid);
+            if (idx !== -1) {
+              state.players[idx] = { ...state.players[idx], ...payload };
+              showToast(`${name} mis à jour.`, "success");
+            }
+          } else {
+            state.players.push({ id: uid("p"), ...payload });
+            showToast(`${name} ajouté au classement.`, "success");
+          }
+
+          resetPlayerForm();
+          saveLocal(true);
+          renderAll();
+        });
+
+        // Recherche dans l'onglet Joueurs
+        document.getElementById("players-search").addEventListener("input", renderPlayersGrid);
+
+        // Paramètres Glicko-2 (onglet Barème & Règles)
+        document.getElementById("cfg-default-r").addEventListener("change", (e) => {
+          state.settings.defaultRating = Math.min(2500, Math.max(800, toFiniteOr(e.target.value, 1500)));
+          saveLocal(true);
+          renderAll();
+        });
+        document.getElementById("cfg-default-rd").addEventListener("change", (e) => {
+          state.settings.defaultRd = Math.min(350, Math.max(30, toFiniteOr(e.target.value, 350)));
+          saveLocal(true);
+          renderAll();
+        });
+        document.getElementById("cfg-default-sigma").addEventListener("change", (e) => {
+          state.settings.defaultSigma = Math.min(0.2, Math.max(0.01, toFiniteOr(e.target.value, 0.06)));
+          saveLocal(true);
+          renderAll();
+        });
+        document.getElementById("cfg-tau").addEventListener("change", (e) => {
+          state.settings.tau = Math.min(1.2, Math.max(0.1, toFiniteOr(e.target.value, 0.5)));
+          saveLocal(true);
+          renderAll();
+        });
+
+        const fRange = document.getElementById("cfg-friendly-range");
+        const fInput = document.getElementById("cfg-friendly-input");
+        const syncFriendlyPreview = (val) => {
+          const pct = Math.round(val * 100);
+          fInput.value = val;
+          document.getElementById("cfg-friendly-pct-label").textContent = `${pct} %`;
+          document.getElementById("formula-friendly-pct").textContent = `${pct} % (w = ${val.toFixed(2)})`;
+        };
+        fRange.addEventListener("input", () => {
+          syncFriendlyPreview(Math.min(1.5, Math.max(0.1, Number(fRange.value) || 0.5)));
+        });
+        fRange.addEventListener("change", () => {
+          state.settings.friendlyWeight = Math.min(1.5, Math.max(0.1, Number(fRange.value) || 0.5));
+          saveLocal(true);
+          renderAll();
+        });
+        fInput.addEventListener("change", () => {
+          const val = Math.min(1.5, Math.max(0.1, toFiniteOr(fInput.value, 0.5)));
+          state.settings.friendlyWeight = val;
+          saveLocal(true);
+          renderAll();
+        });
+
+        document.getElementById("cfg-set-diff").addEventListener("change", (e) => {
+          state.settings.setDiffBonus = e.target.checked;
+          saveLocal(true);
+          renderAll();
+        });
+        document.getElementById("btn-reset-config").addEventListener("click", () => {
+          state.settings = { ...DEFAULT_SETTINGS, roundWeights: { ...DEFAULT_SETTINGS.roundWeights } };
+          saveLocal(true);
+          renderAll();
+          showToast("Paramètres Glicko-2 rétablis par défaut.", "info");
+        });
+
+        // Boutons de gestion de données dans Barème & Règles
+        document.getElementById("btn-cfg-export").addEventListener("click", exportDataJson);
+        document.getElementById("btn-cfg-import").addEventListener("click", () => {
+          document.getElementById("file-import-input").click();
+        });
+        document.getElementById("btn-cfg-reload-remote").addEventListener("click", forceReloadRemoteData);
         document.getElementById("btn-cfg-load-demo").addEventListener("click", confirmLoadDemo);
-        document.getElementById("btn-clear-all").addEventListener("click", confirmClearAll);
         document.getElementById("btn-cfg-clear-all").addEventListener("click", confirmClearAll);
 
-        // Modals close
-        document.getElementById("btn-close-mpd").addEventListener("click", () => {
-          document.getElementById("modal-player-detail").classList.remove("open");
-        });
-        document.getElementById("modal-player-detail").addEventListener("click", (e) => {
-          if (e.target.id === "modal-player-detail") e.target.classList.remove("open");
+        // Fermeture des modales (boutons, fond semi-transparent, touche Échap)
+        const mpd = document.getElementById("modal-player-detail");
+        document.getElementById("btn-close-mpd").addEventListener("click", () => mpd.classList.remove("open"));
+        mpd.addEventListener("click", (e) => {
+          if (e.target === mpd) mpd.classList.remove("open");
         });
 
+        const mf = document.getElementById("modal-form");
         document.getElementById("mf-close-x").addEventListener("click", closeFormModal);
-        document.getElementById("modal-form").addEventListener("click", (e) => {
-          if (e.target.id === "modal-form") closeFormModal();
+        mf.addEventListener("click", (e) => {
+          if (e.target === mf) closeFormModal();
         });
 
+        const mc = document.getElementById("modal-confirm");
         document.getElementById("mc-cancel").addEventListener("click", closeConfirm);
         document.getElementById("mc-cancel-x").addEventListener("click", closeConfirm);
         document.getElementById("mc-ok").addEventListener("click", () => {
           const cb = confirmCallback;
           closeConfirm();
-          if (cb) cb();
+          if (typeof cb === "function") cb();
+        });
+        mc.addEventListener("click", (e) => {
+          if (e.target === mc) closeConfirm();
         });
 
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
-            document.getElementById("modal-player-detail").classList.remove("open");
+            mpd.classList.remove("open");
             closeFormModal();
             closeConfirm();
+            dataMenu.classList.remove("open");
           }
         });
+
+        // Chargement des données et premier rendu
+        loadInitialData();
       }
 
-      initEvents();
-      loadInitialData();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
