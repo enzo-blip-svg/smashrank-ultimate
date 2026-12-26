@@ -2397,6 +2397,28 @@
         }[m]));
       }
 
+      // Compteur global pour isoler les IDs internes de chaque drapeau SVG inline
+      let inlineFlagSeq = 0;
+
+      /**
+       * Rend uniques les attributs id="..." et leurs références url(#...) dans un SVG inline
+       * afin d'éviter les collisions lorsque l'onglet Classement est masqué (display: none).
+       */
+      function scopeInlineSvgIds(svg) {
+        if (!svg || !svg.includes('id="')) return svg;
+        const suffix = `_${++inlineFlagSeq}`;
+        const ids = [];
+        let out = svg.replace(/(\s)id="([^"]+)"/g, (_, ws, id) => {
+          ids.push(id);
+          return `${ws}id="${id}${suffix}"`;
+        });
+        ids.forEach((id) => {
+          const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          out = out.replace(new RegExp(`url\\(#${escapedId}\\)`, "g"), `url(#${id}${suffix})`);
+        });
+        return out;
+      }
+
       function renderFlagHtml(player, width = 28, height = 19) {
         const country = player?.country || "";
         const code = escapeHtml(countryCodeFallback(country));
@@ -2407,10 +2429,11 @@
             <span class="flag-fallback" style="display:none;">${code}</span>
           </span>`;
         }
-        if (INLINE_FLAGS[country]) {
-          return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}">${INLINE_FLAGS[country]}</span>`;
-        }
         const entry = findCountryEntry(country);
+        const inlineSvg = INLINE_FLAGS[country] || (entry ? INLINE_FLAGS[entry.name] : null);
+        if (inlineSvg) {
+          return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}">${scopeInlineSvgIds(inlineSvg)}</span>`;
+        }
         if (entry?.wiki) {
           return `<span class="flag-box" style="width:${width}px;height:${height}px;" title="${escapeHtml(country)}">
             <img src="${WIKI_PREFIX}${entry.wiki}" alt="${escapeHtml(country)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
