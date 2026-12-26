@@ -1199,6 +1199,8 @@
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 800;
+      line-height: 1;
+      text-align: center;
       flex-shrink: 0;
     }
 
@@ -3747,21 +3749,11 @@
           .join("");
       }
 
-      function formatLossMultText(round) {
-        const mult = getLossMultiplier(round, state.settings);
-        if (mult === null) return "déf. off";
-        return `déf. ×${mult}`;
-      }
-
-      function renderDeltaCell(delta, rawDelta, alleviated, lossMult) {
+      function renderDeltaCell(delta) {
         if (delta === undefined || delta === null) return "—";
         const color = delta > 0 ? "var(--green)" : delta < 0 ? "var(--red)" : "var(--text-dim)";
         const sign = delta > 0 ? "+" : "";
-        let extra = "";
-        if (alleviated && rawDelta !== delta && lossMult !== null) {
-          extra = `<div style="font-size:10px;color:var(--text-dim);" title="Perte brute ${rawDelta} × ${lossMult} → arrondi à l'entier inférieur">brut ${rawDelta} ×${lossMult}</div>`;
-        }
-        return `<span style="color:${color};font-weight:800;">${sign}${delta}</span>${extra}`;
+        return `<span style="color:${color};font-weight:800;">${sign}${delta}</span>`;
       }
 
       function renderTournamentsView() {
@@ -3815,21 +3807,13 @@
             const pB = computed.statsById.get(m.playerB)?.player;
             const meta = computed.matchMeta.get(m.id);
             const roundW = toFiniteOr(state.settings.roundWeights?.[m.round], 1.0);
-            const lossMult = getLossMultiplier(m.round, state.settings);
             const aWon = m.scoreA > m.scoreB;
             const bWon = m.scoreB > m.scoreA;
-
-            const lossTagHtml = lossMult === null
-              ? `<span class="loss-mult-tag off" title="Multiplicateur de défaite désactivé">déf. off</span>`
-              : `<span class="loss-mult-tag" title="En cas de défaite : pénalité × ${lossMult} (arrondi inf.)">déf. ×${lossMult}</span>`;
 
             return `
               <tr>
                 <td>
-                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                    <span class="round-badge">${escapeHtml(m.round)} <strong style="color:var(--rating-color);">×${roundW.toFixed(2)}</strong></span>
-                    ${lossTagHtml}
-                  </div>
+                  <span class="round-badge">${escapeHtml(m.round)} <strong style="color:var(--rating-color);">×${roundW.toFixed(2)}</strong></span>
                 </td>
                 <td style="font-weight:${aWon ? "800" : "500"};color:${aWon ? "var(--green)" : "var(--text-muted)"};">
                   ${pA ? escapeHtml(pA.name) : "—"}
@@ -3839,10 +3823,10 @@
                   ${pB ? escapeHtml(pB.name) : "—"}
                 </td>
                 <td class="num tabular">
-                  ${meta ? renderDeltaCell(meta.dA, meta.rawDA, meta.alleviatedA, meta.lossMult) : "—"}
+                  ${meta ? renderDeltaCell(meta.dA) : "—"}
                 </td>
                 <td class="num tabular">
-                  ${meta ? renderDeltaCell(meta.dB, meta.rawDB, meta.alleviatedB, meta.lossMult) : "—"}
+                  ${meta ? renderDeltaCell(meta.dB) : "—"}
                 </td>
                 <td class="num">
                   <button class="btn btn-icon btn-danger btn-sm btn-del-match" data-mid="${escapeHtml(m.id)}" title="Supprimer le match">
@@ -3868,8 +3852,7 @@
                   <select class="select" id="m-round">
                     ${ROUNDS.map((r) => {
                       const rw = toFiniteOr(state.settings.roundWeights?.[r], 1.0).toFixed(2);
-                      const lm = formatLossMultText(r);
-                      return `<option value="${escapeHtml(r)}">${escapeHtml(r)} (×${rw} • ${lm})</option>`;
+                      return `<option value="${escapeHtml(r)}">${escapeHtml(r)} (×${rw})</option>`;
                     }).join("")}
                   </select>
                 </div>
@@ -4698,26 +4681,18 @@
           }
           const resColor = m.res === "W" ? "var(--green)" : m.res === "L" ? "var(--red)" : "var(--text-dim)";
           const resTxt = m.res === "W" ? "V" : m.res === "L" ? "D" : "N";
-          const roundExtra = m.type === "tournament"
-            ? (m.lossMult === null
-              ? `<span class="loss-mult-tag off">déf. off</span>`
-              : `<span class="loss-mult-tag">déf. ×${m.lossMult}</span>`)
-            : "";
           return `
             <tr>
               <td class="tabular">${escapeHtml(m.date)}</td>
               <td>
                 <div style="display:flex;flex-direction:column;gap:2px;">
                   <strong style="font-size:12px;">${escapeHtml(m.label)}</strong>
-                  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
-                    <span class="round-badge">${escapeHtml(m.round)}</span>
-                    ${roundExtra}
-                  </div>
+                  <span class="round-badge">${escapeHtml(m.round)}</span>
                 </div>
               </td>
               <td style="font-weight:800;color:${resColor};white-space:nowrap;">${resTxt} ${escapeHtml(m.score)}</td>
               <td>${escapeHtml(m.oppName)} <span style="color:var(--text-dim);font-size:11px;">(${m.oppR})</span></td>
-              <td class="num tabular">${renderDeltaCell(m.deltaR, m.rawDeltaR, m.lossAlleviated, m.lossMult)}</td>
+              <td class="num tabular">${renderDeltaCell(m.deltaR)}</td>
             </tr>
           `;
         }).join("") || `<tr><td colspan="5" class="empty-state">Aucun match ni ajustement enregistré.</td></tr>`;
