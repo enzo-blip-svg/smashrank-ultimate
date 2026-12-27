@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T23:31:12.706Z",
+  "updatedAt": "2026-12-27T15:27:49.824Z",
   "players": [
     {
       "id": "p_my0c1mpw_z4dtt",
@@ -84,7 +84,7 @@
     {
       "id": "p_my0nswpf_pisdv",
       "name": "Valachi",
-      "tag": "ZZZZZ",
+      "tag": "ZZZ",
       "country": "Japon",
       "continent": "Asie",
       "flagUrl": "",
@@ -121,7 +121,7 @@
       "continent": "Europe",
       "flagUrl": "",
       "main": "Isabelle",
-      "mainSlug": "lucina",
+      "mainSlug": "isabelle",
       "secondaries": "",
       "color": "#27b03d",
       "initialRating": 500,
@@ -152,8 +152,8 @@
       "country": "Pologne",
       "continent": "Europe",
       "flagUrl": "",
-      "main": "R.O.B.",
-      "mainSlug": "r-o-b",
+      "main": "Peach",
+      "mainSlug": "peach",
       "secondaries": "",
       "color": "#c671fe",
       "initialRating": 500,
@@ -216,10 +216,10 @@
       "country": "Danemark",
       "continent": "Amérique",
       "flagUrl": "",
-      "main": "Robin",
-      "mainSlug": "robin",
+      "main": "Jigglypuff",
+      "mainSlug": "Jigglypuff",
       "secondaries": "",
-      "color": "#f1e241",
+      "color": "#d7cb47",
       "initialRating": 500,
       "initialRd": 350,
       "legacyWins": 0,
@@ -435,15 +435,15 @@
     },
     {
       "id": "p_my0p0qxr_bcm3f",
-      "name": "Frasa",
+      "name": "Fraza",
       "tag": "",
       "country": "Allemagne",
       "continent": "Europe",
       "flagUrl": "",
-      "main": "Chrom",
-      "mainSlug": "chrom",
+      "main": "Marth",
+      "mainSlug": "marth",
       "secondaries": "",
-      "color": "#2e17de",
+      "color": "#3c2ac0",
       "initialRating": 500,
       "initialRd": 350,
       "legacyWins": 0,
@@ -504,8 +504,8 @@
       "country": "Afrique du sud",
       "continent": "Afrique",
       "flagUrl": "",
-      "main": "Donkey Kong",
-      "mainSlug": "donkey-kong",
+      "main": "Rosalina & Luma",
+      "mainSlug": "Rosalina-&-Luma",
       "secondaries": "",
       "color": "#6d3822",
       "initialRating": 500,
@@ -936,8 +936,8 @@
       "country": "Pays-Bas",
       "continent": "Europe",
       "flagUrl": "",
-      "main": "Marth",
-      "mainSlug": "marth",
+      "main": "Lucina",
+      "mainSlug": "Lucina",
       "secondaries": "",
       "color": "#3595de",
       "initialRating": 500,
@@ -1061,13 +1061,93 @@
       "id": "p_my4tx6kq_218a5",
       "name": "MasteRia.",
       "tag": "VNS",
-      "country": "Colombie",
+      "country": "Venezuela",
       "continent": "Amérique",
       "flagUrl": "",
       "main": "Lucina",
       "mainSlug": "lucina",
       "secondaries": "",
       "color": "#eab82e",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
+    },
+    {
+      "id": "p_my5saa9c_bonm1",
+      "name": "Slop",
+      "tag": "CSK",
+      "country": "République tchèque",
+      "continent": "Europe",
+      "flagUrl": "",
+      "main": "Steve",
+      "mainSlug": "steve",
+      "secondaries": "",
+      "color": "#7c6d97",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
+    },
+    {
+      "id": "p_my5sectr_qq1pg",
+      "name": "Yuzha",
+      "tag": "ZZZ",
+      "country": "Japon",
+      "continent": "Asie",
+      "flagUrl": "",
+      "main": "Pikachu",
+      "mainSlug": "pikachu",
+      "secondaries": "",
+      "color": "#6f6c58",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
+    },
+    {
+      "id": "p_my5son0j_vtais",
+      "name": "METROID",
+      "tag": "ZLKJ",
+      "country": "Sainte-Catherine",
+      "continent": "Amérique",
+      "flagUrl": "",
+      "main": "Mega Man",
+      "mainSlug": "mega-man",
+      "secondaries": "",
+      "color": "#0c3250",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
+    },
+    {
+      "id": "p_my5spshu_x3k3w",
+      "name": "EstZe",
+      "tag": "",
+      "country": "Sainte-Catherine",
+      "continent": "Amérique",
+      "flagUrl": "",
+      "main": "Steve",
+      "mainSlug": "steve",
+      "secondaries": "",
+      "color": "#2f224f",
+      "initialRating": 500,
+      "initialRd": 350,
+      "legacyWins": 0,
+      "legacyBestPlace": null
+    },
+    {
+      "id": "p_my5tmtnx_prbkr",
+      "name": "eMass",
+      "tag": "EAU",
+      "country": "Iran",
+      "continent": "Asie",
+      "flagUrl": "",
+      "main": "Pit",
+      "mainSlug": "pit",
+      "secondaries": "",
+      "color": "#e6e6e6",
       "initialRating": 500,
       "initialRd": 350,
       "legacyWins": 0,
@@ -1931,7 +2011,16 @@
           "place": "2"
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "id": "m_my5qov2u_lfdfy",
+          "round": "Grande Finale",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0pu2lr_0uedu",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
     },
     {
       "id": "t_my4u0kfc_iayxg",
@@ -1949,7 +2038,16 @@
           "place": "2"
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "id": "m_my5qpczx_v9e1q",
+          "round": "Finale W/L",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
     },
     {
       "id": "t_my4u622l_su9wq",
@@ -1967,7 +2065,16 @@
           "place": "2"
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "id": "m_my5qpuhy_daq31",
+          "round": "Finale W/L",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0pu2lr_0uedu",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
     },
     {
       "id": "t_my4u8tgd_inh7v",
@@ -1985,7 +2092,16 @@
           "place": "2"
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "id": "m_my5qqfx9_5kj01",
+          "round": "Finale W/L",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
     },
     {
       "id": "t_my4us5gm_dcs1e",
@@ -2003,7 +2119,16 @@
           "place": "2"
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "id": "m_my5qqx5q_p1cie",
+          "round": "Finale W/L",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0c1mpw_z4dtt",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
     },
     {
       "id": "t_my4uu0kc_liyy8",
@@ -2021,7 +2146,475 @@
           "place": "2"
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "id": "m_my5qrpkm_5sbqy",
+          "round": "Finale W/L",
+          "playerA": "p_my0omzyr_hhxz5",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    {
+      "id": "t_my5qd9k2_ttp10",
+      "name": "OG-Summer #1",
+      "date": "2026-04-23",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0q3cfu_dshj9",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pbxkb_r5b8c",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5qt5ho_n4q3w",
+          "round": "Finale W/L",
+          "playerA": "p_my0q3cfu_dshj9",
+          "playerB": "p_my0pbxkb_r5b8c",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    {
+      "id": "t_my5qfdu9_da9pa",
+      "name": "OG-Summer #2",
+      "date": "2026-06-01",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5qsonw_h95xb",
+          "round": "Finale W/L",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    {
+      "id": "t_my5qh9lk_yv609",
+      "name": "OG-Summer #3",
+      "date": "2026-06-13",
+      "tier": "B",
+      "location": "Japon",
+      "placements": [
+        {
+          "playerId": "p_my0qjlli_ly986",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pok2v_i8f3u",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5qs8yk_div7d",
+          "round": "Finale W/L",
+          "playerA": "p_my0qjlli_ly986",
+          "playerB": "p_my0pok2v_i8f3u",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    {
+      "id": "t_my5qyzsq_v957s",
+      "name": "OG - Randoms #1",
+      "date": "2025-02-22",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0qon4l_ndcvk",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pok2v_i8f3u",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5u6yfq_m1i99",
+          "round": "Finale W/L",
+          "playerA": "p_my0qon4l_ndcvk",
+          "playerB": "p_my0pok2v_i8f3u",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    {
+      "id": "t_my5r0ogp_r8fwm",
+      "name": "OG - Randoms #2",
+      "date": "2025-03-08",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0pok2v_i8f3u",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5ui33e_s2gki",
+          "round": "Finale W/L",
+          "playerA": "p_my0pok2v_i8f3u",
+          "playerB": "p_my0pd1ks_7dw86",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    {
+      "id": "t_my5r2u40_pab4t",
+      "name": "OG - Randoms #3",
+      "date": "2025-03-08",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5uivcp_uohrf",
+          "round": "Finale W/L",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0pd1ks_7dw86",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    {
+      "id": "t_my5r4dzb_ee18x",
+      "name": "OG - Randoms #4",
+      "date": "2025-03-22",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0qjlli_ly986",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5ujfb4_mqqqy",
+          "round": "Finale W/L",
+          "playerA": "p_my0qjlli_ly986",
+          "playerB": "p_my0pd1ks_7dw86",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    {
+      "id": "t_my5r5mc7_r8nmm",
+      "name": "OG - Randoms #5",
+      "date": "2025-03-29",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0qjlli_ly986",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5uju61_k368t",
+          "round": "Finale W/L",
+          "playerA": "p_my0qjlli_ly986",
+          "playerB": "p_my0opd5u_g7tea",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    {
+      "id": "t_my5raisd_wclg4",
+      "name": "OG - Randoms #7",
+      "date": "2025-06-14",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pok2v_i8f3u",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5ukl5c_swofc",
+          "round": "Finale W/L",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0pok2v_i8f3u",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    {
+      "id": "t_my5rc5no_cba2f",
+      "name": "OG - Randoms #6",
+      "date": "2025-04-05",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0qjlli_ly986",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5uk5sx_0bw87",
+          "round": "Finale W/L",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0qjlli_ly986",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    {
+      "id": "t_my5recer_g3kts",
+      "name": "OG - Randoms #8",
+      "date": "2025-06-14",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0qon4l_ndcvk",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pok2v_i8f3u",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5ul5w8_7ptq4",
+          "round": "Finale W/L",
+          "playerA": "p_my0qon4l_ndcvk",
+          "playerB": "p_my0pok2v_i8f3u",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    {
+      "id": "t_my5ri7oy_jharh",
+      "name": "OG - Randoms #9",
+      "date": "2025-06-28",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0pok2v_i8f3u",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0qjlli_ly986",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5ullew_nscgb",
+          "round": "Finale W/L",
+          "playerA": "p_my0pok2v_i8f3u",
+          "playerB": "p_my0qjlli_ly986",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    {
+      "id": "t_my5rkhkx_o3i3f",
+      "name": "OG - Randoms #10",
+      "date": "2025-07-05",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5um1jj_jbyjv",
+          "round": "Finale W/L",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0pd1ks_7dw86",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    {
+      "id": "t_my5rn34p_25js1",
+      "name": "OG - Randoms #11",
+      "date": "2025-07-12",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0pd1ks_7dw86",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0qjlli_ly986",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5umeon_020dp",
+          "round": "Finale W/L",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0qjlli_ly986",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    {
+      "id": "t_my5rp5gg_bt67c",
+      "name": "OG - Randoms #12",
+      "date": "2025-07-26",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0omzyr_hhxz5",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0pu2lr_0uedu",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5umsfz_i1o7m",
+          "round": "Finale W/L",
+          "playerA": "p_my0omzyr_hhxz5",
+          "playerB": "p_my0pu2lr_0uedu",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    {
+      "id": "t_my5rr4q0_q8yi5",
+      "name": "OG - Randoms #13",
+      "date": "2025-07-31",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0qjlli_ly986",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0qon4l_ndcvk",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5undsn_jacjz",
+          "round": "Finale W/L",
+          "playerA": "p_my0qjlli_ly986",
+          "playerB": "p_my0qon4l_ndcvk",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    {
+      "id": "t_my5rutv1_i08e1",
+      "name": "OG - Randoms #14",
+      "date": "2025-08-09",
+      "tier": "C",
+      "location": "Japon - Elimination directe",
+      "placements": [
+        {
+          "playerId": "p_my0opd5u_g7tea",
+          "place": "1"
+        },
+        {
+          "playerId": "p_my0omzyr_hhxz5",
+          "place": "2"
+        }
+      ],
+      "matches": [
+        {
+          "id": "m_my5uo3tb_5bcrn",
+          "round": "Finale W/L",
+          "playerA": "p_my0opd5u_g7tea",
+          "playerB": "p_my0omzyr_hhxz5",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
     }
   ],
   "singlesMatches": [
@@ -2041,6 +2634,46 @@
       "category": "Session",
       "playerA": "p_my0pd1ks_7dw86",
       "playerB": "p_my0c2tvf_gujts",
+      "scoreA": 3,
+      "scoreB": 0,
+      "note": ""
+    },
+    {
+      "id": "s_my5u2t0v_pqoig",
+      "date": "2026-12-27",
+      "category": "Session",
+      "playerA": "p_my0opd5u_g7tea",
+      "playerB": "p_my0pok2v_i8f3u",
+      "scoreA": 1,
+      "scoreB": 0,
+      "note": ""
+    },
+    {
+      "id": "s_my5u8aku_d7ugu",
+      "date": "2026-12-27",
+      "category": "Session",
+      "playerA": "p_my5tmtnx_prbkr",
+      "playerB": "p_my0nl8im_ul96c",
+      "scoreA": 1,
+      "scoreB": 0,
+      "note": ""
+    },
+    {
+      "id": "s_my5ue42b_mro9h",
+      "date": "2026-12-27",
+      "category": "Session",
+      "playerA": "p_my0orl01_v3h16",
+      "playerB": "p_my0pxcfs_c2ptm",
+      "scoreA": 1,
+      "scoreB": 0,
+      "note": ""
+    },
+    {
+      "id": "s_my5ut39q_b6vqg",
+      "date": "2026-12-27",
+      "category": "Showmatch",
+      "playerA": "p_my0p7cl8_rwz35",
+      "playerB": "p_my0os9ht_4vx2r",
       "scoreA": 3,
       "scoreB": 0,
       "note": ""
