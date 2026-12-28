@@ -3187,6 +3187,13 @@
             if (!s) return;
             const dr = toFiniteOr(a.deltaRating, 0);
             s.r += dr;
+            // Bilan V-D : les victoires / défaites saisies dans l'ajustement sont
+            // ajoutées au bilan général uniquement (pas de forme récente, pas de
+            // nouveau point de graphe ni d'entrée d'historique de match).
+            if (a.winLoss && typeof a.winLoss === "object") {
+              s.wins += Math.max(0, Math.floor(toFiniteOr(a.winLoss.wins, 0)));
+              s.losses += Math.max(0, Math.floor(toFiniteOr(a.winLoss.losses, 0)));
+            }
             if (a.newRd !== null && a.newRd !== undefined && String(a.newRd).trim() !== "") {
               s.rd = Math.min(350, Math.max(30, toFiniteOr(a.newRd, s.rd)));
             }
