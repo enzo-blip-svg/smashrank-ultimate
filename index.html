@@ -1403,6 +1403,52 @@
       gap: 12px;
     }
 
+    /* Formulaire d'ajustement : 5 colonnes sur 2 rangées (V/D sous Δ Glicko et RD) */
+    .adj-form-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.15fr 0.72fr 0.82fr 1.55fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .adj-form-grid .adj-col-3 { grid-column: 3; }
+    .adj-form-grid .adj-col-4 { grid-column: 4; }
+    .adj-form-grid .adj-col-5 { grid-column: 5; }
+
+    .field .label-normal {
+      text-transform: none;
+      letter-spacing: normal;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .adj-form-grid .btn-adj-add {
+      width: 100%;
+      height: 36px;
+      border-radius: 6px;
+    }
+
+    .adj-form-grid #a-delta,
+    .adj-form-grid #a-wins {
+      max-width: 110px;
+    }
+
+    .adj-form-grid #a-rd,
+    .adj-form-grid #a-losses {
+      max-width: 130px;
+    }
+
+    @media (max-width: 900px) {
+      .adj-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .adj-form-grid .adj-col-3,
+      .adj-form-grid .adj-col-4,
+      .adj-form-grid .adj-col-5 {
+        grid-column: auto;
+      }
+    }
+
     .field {
       display: flex;
       flex-direction: column;
@@ -2744,6 +2790,12 @@
           deltaRating: toFiniteOr(a.deltaRating, 0),
           newRd: (a.newRd !== null && a.newRd !== undefined && String(a.newRd).trim() !== "")
             ? Math.min(350, Math.max(30, toFiniteOr(a.newRd, 350)))
+            : null,
+          winLoss: (a.winLoss && typeof a.winLoss === "object")
+            ? {
+                wins: Math.max(0, Math.floor(toFiniteOr(a.winLoss.wins, 0))),
+                losses: Math.max(0, Math.floor(toFiniteOr(a.winLoss.losses, 0)))
+              }
             : null,
           reason: String(a.reason || "Ajustement manuel").trim()
         })).filter((a) => a.playerId) : [];
@@ -4262,6 +4314,18 @@
       // ============================================================
       // SOUS-ONGLET 2C : AJUSTEMENTS MANUELS (+/-)
       // ============================================================
+      // ---- Ajustement automatique à partir d'un bilan Victoires / Défaites ----
+      // Barème : +10 par victoire, -5 par défaite (une défaite compte moitié moins
+      // qu'une victoire, comme l'atténuation des défaites en tournoi). Le résultat
+      // est ajouté au Δ Glicko saisi manuellement (25 par défaut, 0 pour l'ignorer).
+      const ADJ_REFERENCE_DATE = "2025-02-21";
+      const ADJ_WIN_POINTS = 10;
+      const ADJ_LOSS_POINTS = 5;
+
+      function computeAutoAdjustment(wins, losses) {
+        return Math.round(wins * ADJ_WIN_POINTS - losses * ADJ_LOSS_POINTS);
+      }
+
       function renderAdjustmentsView() {
         const el = document.getElementById("evsub-adjustments");
         const playerOptions = buildSortedPlayerOptionsHtml();
@@ -4295,29 +4359,37 @@
             <div class="card-header">
               <span class="card-title">Ajouter un ajustement manuel Glicko-2 (+/-)</span>
             </div>
-            <form id="form-adj" class="form-grid">
+            <form id="form-adj" class="adj-form-grid" novalidate>
               <div class="field">
                 <label for="a-date">Date</label>
-                <input class="input" type="date" id="a-date" value="${new Date().toISOString().slice(0, 10)}" required />
+                <input class="input" type="date" id="a-date" value="${ADJ_REFERENCE_DATE}" required />
               </div>
               <div class="field">
                 <label for="a-player">Joueur</label>
                 <select class="select" id="a-player">${playerOptions}</select>
               </div>
-              <div class="field" style="max-width:110px;">
-                <label for="a-delta">Δ Glicko (+/-)</label>
-                <input class="input tabular" type="number" id="a-delta" value="25" required />
+              <div class="field">
+                <label for="a-delta" title="Part manuelle ajoutée au score calculé à partir des victoires / défaites. Mettre 0 pour n'utiliser que le bilan V/D.">Δ Glicko (+/-)</label>
+                <input class="input tabular" type="number" id="a-delta" value="25" />
               </div>
-              <div class="field" style="max-width:120px;">
+              <div class="field">
                 <label for="a-rd">RD forcé (opt.)</label>
                 <input class="input tabular" type="number" id="a-rd" min="30" max="350" placeholder="Optionnel" />
               </div>
-              <div class="field" style="min-width:220px;">
-                <label for="a-reason">Motif *</label>
-                <input class="input" id="a-reason" required placeholder="Ex: Ancien titre Saison 1 (sans bracket)" />
-              </div>
               <div class="field">
-                <button type="submit" class="btn btn-primary">Ajouter</button>
+                <label for="a-reason">Motif *</label>
+                <input class="input" id="a-reason" placeholder="Ex: Ancien titre Saison 1 (sans bracket)" />
+              </div>
+              <div class="field adj-col-3">
+                <label for="a-wins" class="label-normal" title="1 victoire = +10 Glicko. Remplit automatiquement le motif (ex. 28V - 24D).">Victoires</label>
+                <input class="input tabular" type="number" id="a-wins" min="0" step="1" placeholder="Optionnel" />
+              </div>
+              <div class="field adj-col-4">
+                <label for="a-losses" class="label-normal" title="1 défaite = -5 Glicko. Le score V/D est ajouté au Δ Glicko manuel.">Défaites</label>
+                <input class="input tabular" type="number" id="a-losses" min="0" step="1" placeholder="Optionnel" />
+              </div>
+              <div class="field adj-col-5">
+                <button type="submit" class="btn btn-primary btn-adj-add">Ajouter</button>
               </div>
             </form>
           </div>
@@ -4343,20 +4415,36 @@
         document.getElementById("form-adj")?.addEventListener("submit", (e) => {
           e.preventDefault();
           const pid = document.getElementById("a-player").value;
-          const reason = document.getElementById("a-reason").value.trim();
-          if (!pid || !reason) return showToast("Joueur et motif requis.", "error");
+          const reasonInput = document.getElementById("a-reason").value.trim();
+          const winsRaw = document.getElementById("a-wins").value.trim();
+          const lossesRaw = document.getElementById("a-losses").value.trim();
+          const hasRecord = winsRaw !== "" || lossesRaw !== "";
+          const wins = hasRecord ? Math.max(0, Math.floor(Number(winsRaw) || 0)) : null;
+          const losses = hasRecord ? Math.max(0, Math.floor(Number(lossesRaw) || 0)) : null;
+          const autoDelta = hasRecord ? computeAutoAdjustment(wins, losses) : 0;
+          const hasManual = document.getElementById("a-delta").value.trim() !== "";
+          const manualDelta = hasManual ? (Number(document.getElementById("a-delta").value) || 0) : 0;
+          const reason = hasRecord ? (reasonInput || `${wins}V - ${losses}D`) : reasonInput;
+          if (!pid) return showToast("Joueur requis.", "error");
+          if (!reason) return showToast(hasRecord ? "Motif ou bilan V/D requis." : "Joueur et motif requis.", "error");
           const rdRaw = document.getElementById("a-rd").value.trim();
           state.adjustments.push({
             id: uid("a"),
-            date: document.getElementById("a-date").value,
+            date: document.getElementById("a-date").value || ADJ_REFERENCE_DATE,
             playerId: pid,
-            deltaRating: Number(document.getElementById("a-delta").value) || 0,
+            deltaRating: manualDelta + autoDelta,
             newRd: rdRaw !== "" ? Math.min(350, Math.max(30, Number(rdRaw))) : null,
+            winLoss: hasRecord ? { wins, losses } : null,
             reason
           });
           saveLocal(true);
           renderAll();
-          showToast("Ajustement enregistré.", "success");
+          showToast(
+            hasRecord
+              ? `Ajustement enregistré : ${autoDelta >= 0 ? "+" : ""}${autoDelta} (V/D) ${manualDelta >= 0 ? "+" : ""}${manualDelta} (manuel) = ${manualDelta + autoDelta >= 0 ? "+" : ""}${manualDelta + autoDelta}.`
+              : "Ajustement enregistré.",
+            "success"
+          );
         });
 
         el.querySelectorAll(".btn-del-adj").forEach((btn) => {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:27:49.824Z",
+  "updatedAt": "2026-12-28T15:03:31.099Z",
   "players": [
     {
       "id": "p_my0c1mpw_z4dtt",
@@ -501,7 +501,7 @@
       "id": "p_my0p7cl8_rwz35",
       "name": "TIbl",
       "tag": "EAU",
-      "country": "Afrique du sud",
+      "country": "Afrique du Sud",
       "continent": "Afrique",
       "flagUrl": "",
       "main": "Rosalina & Luma",
@@ -533,7 +533,7 @@
       "id": "p_my0paoms_6zcx7",
       "name": "African",
       "tag": "AFG",
-      "country": "Afrique du sud",
+      "country": "Afrique du Sud",
       "continent": "Afrique",
       "flagUrl": "",
       "main": "Diddy Kong",
@@ -549,7 +549,7 @@
       "id": "p_my0pbxkb_r5b8c",
       "name": "Blanco fr",
       "tag": "EAU",
-      "country": "Afrique du sud",
+      "country": "Afrique du Sud",
       "continent": "Afrique",
       "flagUrl": "",
       "main": "Wii Fit Trainer",
@@ -810,7 +810,7 @@
       "flagUrl": "",
       "main": "Dr. Mario",
       "mainSlug": "dr-mario",
-      "secondaries": "",
+      "secondaries": "Mario",
       "color": "#222525",
       "initialRating": 500,
       "initialRd": 350,
@@ -1141,7 +1141,7 @@
       "id": "p_my5tmtnx_prbkr",
       "name": "eMass",
       "tag": "EAU",
-      "country": "Iran",
+      "country": "Arabie Saoudite",
       "continent": "Asie",
       "flagUrl": "",
       "main": "Pit",
@@ -1424,6 +1424,54 @@
           "round": "Demi-finale W/L",
           "playerA": "p_my0pok2v_i8f3u",
           "playerB": "p_my0orl01_v3h16",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "id": "m_my6gr48m_iypa6",
+          "round": "Demi-finale W/L",
+          "playerA": "p_my0pu2lr_0uedu",
+          "playerB": "p_my0omzyr_hhxz5",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "m_my6icv55_zz8yd",
+          "round": "Losers Round 2",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0ns2cj_dzzup",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "id": "m_my6idxn4_9fs5m",
+          "round": "Losers Round 2",
+          "playerA": "p_my0p5bh9_l23gw",
+          "playerB": "p_my0p9kbw_9db4m",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "id": "m_my6ieoc0_uphh6",
+          "round": "Losers Round 2",
+          "playerA": "p_my0c1mpw_z4dtt",
+          "playerB": "p_my0p1ws6_6tgqp",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "m_my6ifqcv_5svz6",
+          "round": "Losers Round 2",
+          "playerA": "p_my0pd1ks_7dw86",
+          "playerB": "p_my0pn393_3bqbh",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "id": "m_my74inbr_sq3uc",
+          "round": "Losers Round 2",
+          "playerA": "p_my0o6ne7_o8dc7",
+          "playerB": "p_my0p9kbw_9db4m",
           "scoreA": 3,
           "scoreB": 0
         }
@@ -2677,9 +2725,28 @@
       "scoreA": 3,
       "scoreB": 0,
       "note": ""
+    },
+    {
+      "id": "s_my60e6q6_80ega",
+      "date": "2026-12-27",
+      "category": "Session",
+      "playerA": "p_my0ns2cj_dzzup",
+      "playerB": "p_my0pjqup_p17oy",
+      "scoreA": 3,
+      "scoreB": 1,
+      "note": ""
     }
   ],
-  "adjustments": [],
+  "adjustments": [
+    {
+      "id": "a_my75wprg_3dmix",
+      "date": "2026-12-28",
+      "playerId": "p_my0ntpf6_ey7k6",
+      "deltaRating": 164,
+      "newRd": null,
+      "reason": "28V - 24D"
+    }
+  ],
   "settings": {
     "defaultRating": 800,
     "defaultRd": 350,
