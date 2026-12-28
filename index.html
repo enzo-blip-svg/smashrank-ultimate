@@ -4323,14 +4323,13 @@
       // ============================================================
       // ---- Ajustement automatique à partir d'un bilan Victoires / Défaites ----
       // Barème Glicko : 41 points par victoire ou défaite (41 / -41), pondérés par
-      // la fonction Ajust = 41 × (V^0,7 − D^0,5) : l'exposant des défaites est
-      // abaissé de 0,2 (0,7 → 0,5) pour refléter l'allègement des défaites.
+      // la fonction Ajust = 41 × (V^0,7 − D^0,6).
       // Le résultat est ajouté au Δ Glicko saisi manuellement (25 par défaut,
       // 0 pour l'ignorer).
       const ADJ_REFERENCE_DATE = "2025-02-21";
       const ADJ_POINTS = 41;
       const ADJ_WIN_EXPONENT = 0.7;
-      const ADJ_LOSS_EXPONENT = 0.5;
+      const ADJ_LOSS_EXPONENT = 0.6;
 
       function computeAutoAdjustment(wins, losses) {
         const winPart = Math.pow(Math.max(0, wins), ADJ_WIN_EXPONENT);
@@ -4393,11 +4392,11 @@
                 <input class="input" id="a-reason" placeholder="Ex: Ancien titre Saison 1 (sans bracket)" />
               </div>
               <div class="field adj-col-3">
-                <label for="a-wins" class="label-normal" title="Victoire = +41 Glicko (pondérée par V^0,7) : Ajust = 41 × (V^0,7 − D^0,5). Remplit automatiquement le motif (ex. 28V - 24D).">Victoires</label>
+                <label for="a-wins" class="label-normal" title="Victoire = +41 Glicko (pondérée par V^0,7) : Ajust = 41 × (V^0,7 − D^0,6). Remplit automatiquement le motif (ex. 28V - 24D).">Victoires</label>
                 <input class="input tabular" type="number" id="a-wins" min="0" step="1" placeholder="Optionnel" />
               </div>
               <div class="field adj-col-4">
-                <label for="a-losses" class="label-normal" title="Défaite = −41 Glicko, exposant allégé de 0,2 (D^0,5 au lieu de D^0,7) : Ajust = 41 × (V^0,7 − D^0,5). Le score V/D est ajouté au Δ Glicko manuel.">Défaites</label>
+                <label for="a-losses" class="label-normal" title="Défaite = −41 Glicko (pondérée par D^0,6) : Ajust = 41 × (V^0,7 − D^0,6). Le score V/D est ajouté au Δ Glicko manuel.">Défaites</label>
                 <input class="input tabular" type="number" id="a-losses" min="0" step="1" placeholder="Optionnel" />
               </div>
               <div class="field adj-col-5">
